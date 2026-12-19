@@ -12,7 +12,7 @@ import java.util.List;
 public class Request {
     public static void request(Container<? extends AbstractCommand> container) throws IOException {
         if (container == null)
-            throw new IllegalArgumentException(Color.RED + "контейнер не может быть null");
+            throw new IllegalArgumentException(Color.RED + "container cannot be null");
         InetAddress inetAddress = InetAddress.getByName("localhost");
         int port = 60000;
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
@@ -24,19 +24,19 @@ public class Request {
             datagramSocket.setSoTimeout(100);
             datagramSocket.send(sendPacket);
             if (container.getCommand().getCommandName().equals("exit")) return;
-            System.out.println(Color.RESET + "Запрос отправлен, ожидаем ответ...");
+            System.out.println(Color.RESET + "Request sent, waiting for a response...");
             byte[] receiveBuff = new byte[60000];
             DatagramPacket receivePacket = new DatagramPacket(receiveBuff, receiveBuff.length);
             while (true) {
                 try {
                     datagramSocket.receive(receivePacket);
-                    System.out.println(Color.RESET + "Ответ получен, размер: " + receivePacket.getLength());
+                    System.out.println(Color.RESET + "Response received, size: " + receivePacket.getLength());
                     try (ByteArrayInputStream bais = new ByteArrayInputStream(receivePacket.getData(), 0, receivePacket.getLength());
                          ObjectInputStream ois = new ObjectInputStream(bais)) {
                         Object response = ois.readObject();
                         if (response instanceof List<?> list) {
                             if (list.isEmpty())
-                                System.out.println(Color.GREY + "пустой ответ от сервера");
+                                System.out.println(Color.GREY + "empty response from the server");
                             else {
                                 for (Object line : list)
                                     System.out.println(Color.BLUE + line);
@@ -44,7 +44,7 @@ public class Request {
                         } else
                             System.out.println(response);
                     } catch (ClassNotFoundException e) {
-                        System.err.println(Color.RED + "ошибка десериализации ответа: " + e.getMessage());
+                        System.err.println(Color.RED + "response deserialization error: " + e.getMessage());
                     }
                 } catch (SocketTimeoutException e) {
                     break;

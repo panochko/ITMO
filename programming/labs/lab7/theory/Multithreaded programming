@@ -1,174 +1,174 @@
-Существует 2 вида многопоточности, основанной на процессах и потоках.
+There are 2 kinds of multithreading: process-based and thread-based.
 
 SUM UP:
-1) Многопоточность на основе процессов.
-Процесс - это программа, которая выполняется компьютером. Например, посещение веб-сайта И запуск компилятора могут выполнятся одновременно.
-Программа - это наименьшая единица кода, которая координируется планировщиком.
-2) Многопоточность на основе потоков.
-Поток - это "часть" программы. Программа может обрабатывать более одного потока одновременно.
-Поток - наименьшая единица, координируемого кода.
+1) Process-based multithreading.
+A process is a program that is being executed by the computer. For example, visiting a website AND running a compiler can happen at the same time.
+A program is the smallest unit of code that is coordinated by the scheduler.
+2) Thread-based multithreading.
+A thread is a "part" of a program. A program can handle more than one thread at a time.
+A thread is the smallest unit of coordinated code.
 
-Многозадачность на основе процессов имеет дело с "общей картиной", а многозадачность на основе потоков обрабатывает детали.
+Process-based multitasking deals with the "big picture", while thread-based multitasking handles the details.
 
-Ценность многопоточной среды лучше всего понимается по контрасту с ее аналогом. В однопоточных системах применяется подход, называемый **циклом обработки событий с опросом.** В такой модели один поток управления работы работает в бесконечном цикле, опрашивая одну очередь, чтобы решить, что делать дальше.
-В однопоточной среде, когда поток блокируется (т.е. приостанавливает выполнение) по причине ожидания некоторого ресурса, то прекращает выполнение вся программа.
+The value of a multithreaded environment is best understood by contrast with its counterpart. Single-threaded systems use an approach called an **event loop with polling.** In this model, a single thread of control runs in an infinite loop, polling a single queue to decide what to do next.
+In a single-threaded environment, when a thread blocks (i.e. suspends execution) while waiting for some resource, the entire program stops running.
 
 Main advantage:
-Преимущество многопоточности в Java заключается в том, что механизм главного цикла/опроса устранен.
+The advantage of multithreading in Java is that the main loop/polling mechanism is eliminated.
 
-Один поток может делать паузу, не останавливая при этом другие части программы.
+One thread can pause without stopping the other parts of the program.
 
-Например, время простоя, возникающее при чтении потоком данных из сети или ожидая пользовательского ввода, можно задействовать в другом месте.
+For example, the idle time that occurs when a thread reads data from the network or waits for user input can be used elsewhere.
 
-Многопоточность позволяет циклам анимации приостанавливаться на секунду между каждым кадром, не вызывая паузу в работе всей программы.
+Multithreading allows animation loops to sleep for a second between frames without pausing the whole program.
 
-Когда поток блокируется в программе на Java, приостанавливается только один заблокированный поток.
-Все остальные потоки продолжают функционировать.
+When a thread blocks in a Java program, only that one blocked thread is suspended.
+All other threads keep running.
 
-Приоритеты потоков представляют собой целые числа, определяющие относительный приоритете одного потока над другим
+Thread priorities are integers that specify the relative priority of one thread over another.
 
-Как абсолютная величина приоритет не имеет смысла; поток с более высоким приоритетом не работает быстрее потока с низким приоритетом, если он является единственным функционирующим потоком.
+As an absolute value, a priority is meaningless; a higher-priority thread does not run any faster than a lower-priority thread if it is the only running thread.
 
-Взамен приоритет потока применяется для принятия решения о том, когда переключаться с одного работающего потока на другой. Прием называется **переключением контекста.
+Instead, a thread's priority is used to decide when to switch from one running thread to the next. This is called a **context switch.
 
-Правила:
-- поток может добровольно передать управление
-Это происходит при явной уступке очереди, приостановке или блокировке. В таком сценарии проверяются все остальные потоки, и поток с наивысшим приоритетом, готовый к выполнению, получает ЦП.
+Rules:
+- a thread can voluntarily relinquish control
+This happens when it explicitly yields, sleeps, or blocks. In that case all other threads are checked, and the highest-priority thread that is ready to run gets the CPU.
 
 
-- поток может быть вытеснен потоком с более высоким приоритетом
-В таком случае поток с более низким приоритетом, который не уступает ЦП, просто вытесняется - независимо от того, что он делает - потоком с более высоким приоритетом. 
-По сути, как только поток с более высоким приоритетом желает запуститься, он это делает.
-Прием называется вытесняющей многозадачностью.
+- a thread can be preempted by a higher-priority thread
+In this case a lower-priority thread that does not yield the CPU is simply preempted - no matter what it is doing - by a higher-priority thread. 
+Essentially, as soon as a higher-priority thread wants to run, it does.
+This is called preemptive multitasking.
 
-В случаях, когда два потока с одинаковым приоритетом конкурируют за циклы ЦП, ситуация усложняется.
+Where two threads of the same priority compete for CPU cycles, the situation is more complicated.
 
 
 CODE
-**NECESSARY:** сlass-thread must extends Thread OR implements Runnable
+**NECESSARY:** class-thread must extend Thread OR implement Runnable
 Thread thread1 = new Thread();
 Thread thread2 = new Thread();
 
 thread1.start();
 thread2.start();
-вызывая метод start() у потоков, они будут выполнятся параллельно
-!!! под капотом метода start() вызывается метод run() !!!
-но если вызвать напрямую метод run() у двух потоков, то второй поток не начнет работу, пока не закончит первый
+calling start() on the threads makes them run in parallel
+!!! under the hood, start() calls the run() method !!!
+but if you call run() directly on both threads, the second thread will not start until the first one finishes
 thread1.run();
 thread2.run();
 
-Потоки выполняются не в том порядке, в котором мы их запускаем. **REASON:** мы не можем никак управлять тем, как ОС будет выделять процессорное время на потоки (какой-то поток пойдет первее, какой-то после него). Но можно использовать специальный механизм синхронизации.
+Threads do not run in the order in which we start them. **REASON:** we have no control over how the OS allocates CPU time to threads (some thread goes first, some after it). But a special synchronization mechanism can be used.
 
 
 extends Thread Vs implements Runnable
 
 Runnable is winner. Why?
-1) в Java нет множественного наследования. Если супер-класс Thread, то других быть не может. 
+1) Java has no multiple inheritance. If the superclass is Thread, there can be no others. 
 
-Параллельное выполнение:
-Если в одном потоке выбрасывается исключение, то этот поток прекращает работу, НО другие продолжают работу
+Parallel execution:
+If an exception is thrown in one thread, that thread stops, BUT the others keep running
 
-В случае последовательного выполнения, если выбросилось исключение, то программа завершится (никакой поток после не сможет выполнить определенное действие)
+In sequential execution, if an exception is thrown, the program terminates (no thread after it can perform its action)
 
-При параллельном выполнении потоков, можно использовать метод join();
-он дожидается пока один поток закончит выполнение, чтобы начать делать свою работу
+When threads run in parallel, you can use the join() method;
+it waits until one thread finishes in order to start its own work
 
-"второй поток не начнет работу, пока не закончится первый"
+"the second thread will not start until the first one finishes"
 
 isAlive() returns boolean of condition of the thread;
 
-У всех потоков *общая память программы*, т.е. потоки берут данные только из одного места
-Память в ОЗУ: для каждого процесса - свой блок памяти. Процесс - это программа => все потоки работают с данными одного процесса.
+All threads share the *program's common memory*, i.e. threads take data from only one place
+Memory in RAM: each process has its own block of memory. A process is a program => all threads work with the data of one process.
 
-При работе с общими данными могут происходить некоторые проблемы:
-- какой-то один поток может не увидеть, что другой поток записал в переменную какое-то значение. Тем самым он сделает вычисления на неправильных данных
-- или же 2 разных потока записывают значение в одну переменную. Результат будет не определен
-Поехали... синхронизация
+Working with shared data can cause some problems:
+- one thread may not see that another thread wrote some value to a variable. It will then compute on wrong data
+- or 2 different threads write a value to the same variable. The result is undefined
+Here we go... synchronization
 
-Ключевое слово synchronized используется для управления доступом потоков к критическим секциям кода, обеспечивая, что в любой момент времени только один поток может выполнить этот код.
+The synchronized keyword is used to control threads' access to critical sections of code, ensuring that only one thread can execute that code at any moment.
 
 synchronized (object) {}
-// обеспечивает, что в любой момент времени только один поток может выполнить этот код
-object - объект синхронизации (монитор)
-{...} - критическая секция
-!!! только один поток может выполнять критическую секцию !!!
-если другие потоки будут пытаться захватить монитор, то они будут ждать, пока поток не отпустит монитор
+// ensures that only one thread can execute this code at any moment
+object - the synchronization object (monitor)
+{...} - the critical section
+!!! only one thread can execute the critical section !!!
+if other threads try to acquire the monitor, they wait until the thread releases it
 
-Но на самом деле потоки не работают параллельно сейчас. Они выстраиваются в очередь. synchronized - это блокирующая операция
+But in fact the threads are not running in parallel now. They line up in a queue. synchronized is a blocking operation
 
-лучше минимизировать это или избегать, потому что из-за этого теряется сама концепция многопоточности
+it is better to minimize it or avoid it, because it defeats the very concept of multithreading
 
-3 способа использования synchronized:
+3 ways to use synchronized:
 1) synchronized (object) {...}
-2) synchronized method. Монитор - this, то есть ссылка на тот объект, на котором вызван метод
+2) synchronized method. The monitor is this, i.e. a reference to the object on which the method is called
 void synchronized method(Object object) {...}
-3) static method. Монитор - Main.class
+3) static method. The monitor is Main.class
 public class Main {
 	static synchronized void staticMethod() {...}
 }
 
-Ключевое слово *volatile* гарантирует, что каждый раз при чтении этой переменной поток будет видеть самое последнее значение, записанное другие потоком
-Без volatile:
-- Есть 2 потока. Есть значение int x = 10. 1 поток write x = 15. 2 поток read x и получает 10, а не 15. Нет гарантии, что изменения видны другим потокам.
-- Может быть такое, что значения переменной будут писаться не напрямую в память, а в кэш ядра процессора, и другой поток будет работать на другом ядре. Следовательно последний просто не увидит изменения.
+The *volatile* keyword guarantees that every time this variable is read, the thread sees the latest value written by another thread
+Without volatile:
+- There are 2 threads. There is a value int x = 10. Thread 1 writes x = 15. Thread 2 reads x and gets 10, not 15. There is no guarantee that changes are visible to other threads.
+- It may happen that variable values are written not directly to memory but to the CPU core's cache, and another thread runs on a different core. So the latter simply will not see the change.
 private volatile int x;
 private volatile boolean flag;
 private volatile Object object;
 
-*Гарантия. Если в одном потоке произошла запись нового значения в volatile переменную, а в другом потоке произошло чтение из этой volatile переменной, то это чтение будет видеть все операции записи по отношению к этой volatile переменной ДО САМОГО ЧТЕНИЯ.*
-volatile не дает гарантии атомарности. Например, операция - инкремент. Нужно 3 такта: считать значение из памяти, прибавить единицу, записать в память.
+*Guarantee. If one thread writes a new value to a volatile variable and another thread reads that volatile variable, the read will see all writes to that volatile variable BEFORE THE READ ITSELF.*
+volatile does not guarantee atomicity. For example, an increment operation needs 3 steps: read the value from memory, add one, write it back to memory.
 
-Атомарные (atomic) типы предоставляют высокоуровневую поддержку синхронизации и позволяют выполнять операции атомарно (неделимо, без прерываний другими потоками)
-Примеры:
+Atomic types provide high-level synchronization support and allow operations to be performed atomically (indivisibly, without interruption by other threads)
+Examples:
 - AtomicBoolean
-- AtomicInteger : атомарная версия типа int, предосталяет инкремент
+- AtomicInteger : an atomic version of int, provides increment
 - AtomicLong
-- AtomicIntegerArray -> позволяет выполнить атомарные операции с элементами массива int. AtomicIntegerArray предоставляет методы для записи атомарно в какой-то индекс данного массива. 
-- AtomicReference<V> -> поддерживает атомарные операции чтения, записи и замены объекта
+- AtomicIntegerArray -> allows atomic operations on the elements of an int array. AtomicIntegerArray provides methods to write atomically to a given index of the array. 
+- AtomicReference<V> -> supports atomic read, write and replace operations on an object
 
-Atomic типы позволяют выполнить операции за один такт. Better than synchronized. Не блокирует потоки
+Atomic types perform operations in a single step. Better than synchronized. They do not block threads
 
-Под капотом все атомарные типы работают по инструкции CAS (Compare-And-Swap)
-Compare-And-Swap (CAS) - это низкоуровневая атомарная операция, поддерживаемая большинством современных процессоров. Она позволяет атомарно проверить текущее значение в памяти и, если оно соответствует ожидаемому, заменить его на новое значение.
+Under the hood, all atomic types work via the CAS (Compare-And-Swap) instruction
+Compare-And-Swap (CAS) is a low-level atomic operation supported by most modern processors. It lets you atomically check the current value in memory and, if it matches the expected one, replace it with a new value.
 
-Операция CAS работает следующим образом:
-1) Сравнивает значение в определенной ячейке памяти с ожидаемым значением
-2) Если текущее значение совпадает с ожидаемым, заменяет его на новое значение
-3) Если текущее значение не совпадает с ожидаемым, никакой замены не происходит, и операция сообщает о неудаче
+The CAS operation works as follows:
+1) Compares the value in a given memory cell with the expected value
+2) If the current value matches the expected one, replaces it with the new value
+3) If the current value does not match the expected one, no replacement happens and the operation reports failure
 
-При создании нового потока - отдельного пути выполнения внутри одного процесса - (через extends Thread или implements Runnable) JVM после вызова метода start() у потока вызывает системный вызов OC на создание нового потока
-Этот поток получает:
-- свой стек вызовов: для локальных переменных, вызовов методов, возвратов
-- свой счетчик команд, чтобы узнать, какую инструкцию байткода выполнять следующей
-- свой контекст регистров процессора (когда он выолняется)
-Но при этом разделяет с родительским потоком:
-- кучу - все объекты, созданные через new
-- область статических переменных
-- загруженны классы, константы, байткод методов
+When a new thread - a separate path of execution within one process - is created (via extends Thread or implements Runnable), after start() is called the JVM makes an OS system call to create a new thread
+This thread gets:
+- its own call stack: for local variables, method calls, returns
+- its own program counter, to know which bytecode instruction to execute next
+- its own processor register context (while it is running)
+But it shares with the parent thread:
+- the heap - all objects created via new
+- the area of static variables
+- loaded classes, constants, method bytecode
 
-*Группа потоков* представляет из себя структуру данных, которая управляет состоянием набора потоков в целом.
+A *thread group* is a data structure that manages the state of a set of threads as a whole.
 
-Процесс - запущенный экземпляр приложения на машине (компьютере). ОС выделяет отдельное адресное пространство под каждый процесс. (иными словами, процесс - программа)
+A process is a running instance of an application on a machine (computer). The OS allocates a separate address space to each process. (in other words, a process is a program)
 
-Поток - последовательность команд в рамках процесса. Потоки разделяют общую память процесса. 
+A thread is a sequence of instructions within a process. Threads share the process's common memory. 
 
-*Один процесс может использовать только свою память. Он не может выходить за её рамки. Например, Яндекс браузер и Телеграм. Яндекс браузер не может залезть в адресное пространство Телеграма и посмотреть, что там находится. Это гарантирует ОС, что все адресные пространства изолированы друг от друга.* 
+*One process can only use its own memory. It cannot go beyond it. For example, Yandex Browser and Telegram. Yandex Browser cannot reach into Telegram's address space and look at what is there. The OS guarantees that all address spaces are isolated from each other.* 
 
-У процесса может быть не один поток. Поток, по сути своей, - это набор исполняющихся команд, которые выполняются на процессоре.
+A process can have more than one thread. A thread is essentially a set of instructions executing on the processor.
 
-Необходимость. Потоки не должны друг другу мешать, перезатирать общие данные.
+Necessity. Threads must not interfere with each other or overwrite shared data.
 
 
-доп:
-- клиент должен поддерживать подключение к двум серверам одновременно (передаю массив хостов. подключается к первому доступному). при этом данные между хостами должны быть консинстентными (если первом произошли изменения, то в кеше второго хоста должны произойти изменения. И наоборот)
+extra:
+- the client must keep connections to two servers at the same time (I pass an array of hosts; it connects to the first available one). The data between hosts must be consistent (if a change happens on the first, the second host's cache must change too. And vice versa)
 
-решение конфликтов. приоритет потоков. может быть использование атомарных типов, которые следуют инструкции CAS
--- изменения с первого сервера автоматически передавать на второй
+conflict resolution. thread priority. maybe use atomic types that follow the CAS instruction
+-- automatically propagate changes from the first server to the second
 
-кеш второго хоста - прочитать про кеш postgreSQL 
-SSE - рассылает клиентам что произошло на серваке
+the second host's cache - read about the postgreSQL cache
+SSE - notifies clients about what happened on the server
 
-на нескольких портах
+on several ports
 
-транзакции чтобы данные были 
-тоннели TCP изменения в него триггеры пишут изменения
+transactions so that the data is
+TCP tunnels; triggers write changes into it

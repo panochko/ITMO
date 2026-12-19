@@ -15,28 +15,28 @@ public final class Save extends AbstractCommand{
     public void execute(String arguments){
         if (arguments.equals("ArrayList") || arguments.equals("TreeSet") || arguments.equals("PriorityQueue")) {
             Scanner scanner = new Scanner(System.in);
-            System.out.println(Color.RESET + "В директории src/start файл для сохранения коллекции - FileWorker.json");
+            System.out.println(Color.RESET + "In the src/start directory, the file for saving the collection is FileWorker.json");
             String fileName = ValidatorForCommand.checkSave(scanner);
             try (BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter("src/start/"+fileName))) {
                 Gson gson = new GsonBuilder().setPrettyPrinting().create();
                 String jsonSet = gson.toJson(collection);
                 bufferedWriter.write(jsonSet);
-                System.out.println(Color.RESET + "Коллекция сохранена!");
+                System.out.println(Color.RESET + "Collection saved!");
             } catch (IOException e) {
-                System.out.println(Color.RED + "такого файла нет");
+                System.out.println(Color.RED + "no such file");
             }
         }
         else {
             Scanner scanner = new Scanner(System.in);
-            System.out.println(Color.RESET + "В директории src/start файл для сохранения коллекции - FileWorker.json");
+            System.out.println(Color.RESET + "In the src/start directory, the file for saving the collection is FileWorker.json");
             String fileName = ValidatorForCommand.checkSave(scanner);
             try (BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter("src/start/"+fileName))) {
                 Gson gson = new GsonBuilder().setPrettyPrinting().create();
                 String jsonSet = gson.toJson(mapCollection);
                 bufferedWriter.write(jsonSet);
-                System.out.println(Color.RESET + "Коллекция сохранена!");
+                System.out.println(Color.RESET + "Collection saved!");
             } catch (IOException e) {
-                System.out.println(Color.RED + "такого файла нет");
+                System.out.println(Color.RED + "no such file");
             }
         }
     }

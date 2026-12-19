@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>ЛР №1 — Паночко А. В.</title>
+    <title>Lab 1 — A. V. Panochko</title>
     <style>
         :root {
             --bg: #150f27;
@@ -252,33 +252,33 @@
 <body>
 <header id="header">
     <div class="info">
-        <span>Паночко Антон Васильевич</span>
-        <span><span class="label">Группа</span>P3211</span>
-        <span><span class="label">Вариант</span>12679</span>
+        <span>Anton Vasilyevich Panochko</span>
+        <span><span class="label">Group</span>P3211</span>
+        <span><span class="label">Variant</span>12679</span>
     </div>
 </header>
 
 <main class="wrapper">
     <section class="block" id="plot-block">
-        <h2>Область</h2>
+        <h2>Area</h2>
         <div class="plot-wrap">
             <canvas id="plot" width="460" height="460"></canvas>
             <div id="tooltip"></div>
         </div>
         <div class="plot-status" id="plot-status"></div>
-        <p class="hint">Колёсико — масштаб. Двойной клик — поставить точку в ближайшей вершине сетки. Клик по точке — информация, второй клик — в таблицу.</p>
+        <p class="hint">Mouse wheel — zoom. Double-click — place a point at the nearest grid vertex. Click a point — info, second click — add to the table.</p>
         <div class="buttons" style="margin-top: 8px;">
-            <button type="button" id="zoom-reset-btn" class="secondary">Сбросить масштаб</button>
+            <button type="button" id="zoom-reset-btn" class="secondary">Reset zoom</button>
         </div>
     </section>
 
     <section class="block" id="form-block">
-        <h2>Параметры точки</h2>
+        <h2>Point parameters</h2>
         <form id="point-form" novalidate>
             <div class="field">
                 <label for="x-select">X</label>
                 <select id="x-select" name="x">
-                    <option value="" disabled selected>Выберите X</option>
+                    <option value="" disabled selected>Select X</option>
                     <option value="-5">-5</option>
                     <option value="-4">-4</option>
                     <option value="-3">-3</option>
@@ -293,8 +293,8 @@
             </div>
 
             <div class="field">
-                <label for="y-input">Y (от -5 до 3, не включая границы)</label>
-                <input type="text" id="y-input" name="y" autocomplete="off" maxlength="24" placeholder="Например, 1.5">
+                <label for="y-input">Y (from -5 to 3, exclusive)</label>
+                <input type="text" id="y-input" name="y" autocomplete="off" maxlength="24" placeholder="For example, 1.5">
                 <div class="error" id="y-error"></div>
             </div>
 
@@ -311,25 +311,25 @@
             </div>
 
             <div class="buttons">
-                <button type="submit" id="submit-btn">Проверить</button>
-                <button type="button" id="reset-btn" class="secondary">Очистить форму</button>
+                <button type="submit" id="submit-btn">Check</button>
+                <button type="button" id="reset-btn" class="secondary">Clear form</button>
             </div>
         </form>
     </section>
 
     <section class="block" id="clock-block">
-        <h2>Часы</h2>
+        <h2>Clock</h2>
         <canvas id="clock" width="360" height="360"></canvas>
         <div class="clock-digital" id="clock-digital"></div>
         <p class="legend">
-            <span>●</span> до полудня (<span id="am-label">AM</span>) &nbsp; <span>■</span> после полудня (<span id="pm-label">PM</span>)<br>
-            Зелёная метка — попал, красная — мимо<br>
-            Метка стоит там, где была стрелка в момент проверки.
+            <span>●</span> before noon (<span id="am-label">AM</span>) &nbsp; <span>■</span> after noon (<span id="pm-label">PM</span>)<br>
+            Green mark — hit, red — miss<br>
+            The mark sits where the hand was at the moment of the check.
         </p>
     </section>
 
     <section class="block" id="results-block">
-        <h2>Результаты</h2>
+        <h2>Results</h2>
         <div id="tz-info"></div>
         <div class="table-scroll">
             <table>
@@ -338,15 +338,15 @@
                     <th>X</th>
                     <th>Y</th>
                     <th>R</th>
-                    <th>Попадание</th>
-                    <th>Дата и время</th>
+                    <th>Hit</th>
+                    <th>Date and time</th>
                 </tr>
                 </thead>
                 <tbody id="results-body"></tbody>
             </table>
         </div>
         <div class="buttons" style="margin-top: 12px;">
-            <button type="button" id="clear-history-btn" class="secondary">Очистить историю</button>
+            <button type="button" id="clear-history-btn" class="secondary">Clear history</button>
         </div>
     </section>
 </main>
@@ -359,7 +359,7 @@
             box.id = 'load-error';
             box.style.cssText = 'position:fixed;left:0;right:0;bottom:0;padding:12px 24px;background:#b00020;color:#ffffff;font:14px Arial,sans-serif;z-index:100';
             document.body.appendChild(box);
-            box.textContent = 'Ошибка скрипта: ' + (e.message || 'неизвестная ошибка') + (e.lineno ? ' (строка ' + e.lineno + ')' : '');
+            box.textContent = 'Script error: ' + (e.message || 'unknown error') + (e.lineno ? ' (line ' + e.lineno + ')' : '');
         }
     }, true);
 </script>
@@ -380,7 +380,7 @@
         const R_PIXELS = 150;
 
         function getLocale() {
-            // локаль по умолчанию, которую браузер получил от системы
+            // default locale the browser got from the system
             return new Intl.DateTimeFormat().resolvedOptions().locale;
         }
 
@@ -447,14 +447,14 @@
         function parseY(raw) {
             const s = normalizeY(raw);
             if (s === '') {
-                return { error: 'Введите Y' };
+                return { error: 'Enter Y' };
             }
             if (!/^-?\d+(\.\d+)?$/.test(s)) {
-                return { error: 'Y должен быть числом (например, -2.5)' };
+                return { error: 'Y must be a number (for example, -2.5)' };
             }
             const value = Number(s);
             if (!Number.isFinite(value) || !(value > Y_MIN && value < Y_MAX)) {
-                return { error: 'Y должен быть в интервале (' + Y_MIN + '; ' + Y_MAX + ')' };
+                return { error: 'Y must be in the interval (' + Y_MIN + '; ' + Y_MAX + ')' };
             }
             return { value: value, raw: s };
         }
@@ -471,12 +471,12 @@
         function validateX(showEmpty) {
             const v = xSelect.value;
             if (v === '') {
-                xError.textContent = showEmpty ? 'Выберите X' : '';
+                xError.textContent = showEmpty ? 'Select X' : '';
                 return null;
             }
             const n = /^-?\d+$/.test(v.trim()) ? Number(v) : NaN;
             if (!X_VALUES.includes(n)) {
-                xError.textContent = 'Недопустимое значение X';
+                xError.textContent = 'Invalid X value';
                 return null;
             }
             xError.textContent = '';
@@ -499,11 +499,11 @@
         function validateR(showEmpty) {
             const r = getSelectedR();
             if (r === null) {
-                rError.textContent = showEmpty ? 'Выберите R' : '';
+                rError.textContent = showEmpty ? 'Select R' : '';
                 return null;
             }
             if (!R_VALUES.includes(r)) {
-                rError.textContent = 'Недопустимое значение R';
+                rError.textContent = 'Invalid R value';
                 return null;
             }
             rError.textContent = '';
@@ -746,7 +746,7 @@
                 'X = ' + fmtFull(item.x),
                 'Y = ' + fmtFull(item.yRaw),
                 'R = ' + fmtFull(item.r),
-                'Попадание: ' + (item.hit ? 'да' : 'нет'),
+                'Hit: ' + (item.hit ? 'yes' : 'no'),
                 formatDate(item.ts)
             ];
             lines.forEach(function (text) {
@@ -757,8 +757,8 @@
             const note = document.createElement('div');
             note.className = 'tt-note';
             note.textContent = item.inTable
-                ? 'Уже в таблице'
-                : 'Кликните ещё раз, чтобы добавить в таблицу';
+                ? 'Already in the table'
+                : 'Click again to add to the table';
             tooltip.appendChild(note);
 
             const rect = canvas.getBoundingClientRect();
@@ -873,7 +873,7 @@
                     });
 
                     const hitTd = document.createElement('td');
-                    hitTd.textContent = item.hit ? 'Попал' : 'Мимо';
+                    hitTd.textContent = item.hit ? 'Hit' : 'Miss';
                     hitTd.className = item.hit ? 'hit-true' : 'hit-false';
                     tr.appendChild(hitTd);
 
@@ -899,7 +899,7 @@
             const abs = Math.abs(offset);
             const hh = String(Math.floor(abs / 60)).padStart(2, '0');
             const mm = String(abs % 60).padStart(2, '0');
-            tzInfo.textContent = 'Язык: ' + getLocale();
+            tzInfo.textContent = 'Language: ' + getLocale();
         }
 
         let lastTz = tzSignature();
@@ -1239,7 +1239,7 @@
                 inTable: inTable
             });
             if (!rec) {
-                setPlotStatus('Недопустимые значения: точка не добавлена.');
+                setPlotStatus('Invalid values: point not added.');
                 return false;
             }
             results.push(rec);
@@ -1259,7 +1259,7 @@
                 return;
             }
             if (addResult(x, y, r, true)) {
-                setPlotStatus('Точка добавлена: X = ' + x + ', Y = ' + y.raw + ', R = ' + r);
+                setPlotStatus('Point added: X = ' + x + ', Y = ' + y.raw + ', R = ' + r);
             }
         });
 
@@ -1277,8 +1277,8 @@
             } else if (R_VALUES.includes(picked)) {
                 r = picked;
             } else {
-                rError.textContent = 'Недопустимое значение R';
-                setPlotStatus('Недопустимое значение R: точка не добавлена.');
+                rError.textContent = 'Invalid R value';
+                setPlotStatus('Invalid R value: point not added.');
                 return;
             }
             rError.textContent = '';
@@ -1291,7 +1291,7 @@
 
             const x = Number((Math.round(mathX / xStep) * xStep).toFixed(6));
             if (!X_VALUES.includes(x)) {
-                setPlotStatus('X должен быть целым от -5 до 3. Выберите вершину ближе к центру.');
+                setPlotStatus('X must be an integer from -5 to 3. Pick a vertex closer to the center.');
                 return;
             }
             let yRaw = String(Number((Math.round(mathY / step) * step).toFixed(6)));
@@ -1313,7 +1313,7 @@
             selectedId = null;
             hideTooltip();
             if (addResult(x, y, r, true)) {
-                setPlotStatus('Точка добавлена: X = ' + x + ', Y = ' + y.raw + ', R = ' + r);
+                setPlotStatus('Point added: X = ' + x + ', Y = ' + y.raw + ', R = ' + r);
             }
         });
 
@@ -1378,7 +1378,7 @@
                 ts = new Date(t).getTime();
             }
             if (!X_VALUES.includes(x)) {
-                console.error('X должен быть одним из: ' + X_VALUES.join(', '));
+                console.error('X must be one of: ' + X_VALUES.join(', '));
                 return null;
             }
             if (yParsed.error) {
@@ -1386,11 +1386,11 @@
                 return null;
             }
             if (!R_VALUES.includes(r)) {
-                console.error('R должен быть одним из: ' + R_VALUES.join(', '));
+                console.error('R must be one of: ' + R_VALUES.join(', '));
                 return null;
             }
             if (!isNum(ts) || ts <= 0) {
-                console.error('не валидное время: ' + t);
+                console.error('invalid time: ' + t);
                 return null;
             }
             const rec = normalizeRecord({
@@ -1403,7 +1403,7 @@
                 inTable: true
             });
             if (!rec) {
-                console.error('Недопустимые значения: точка не добавлена');
+                console.error('Invalid values: point not added');
                 return null;
             }
             results.push(rec);
@@ -1411,8 +1411,8 @@
             renderTable();
             drawPlot();
             drawClock();
-            console.log('Добавлено: X = ' + x + ', Y = ' + rec.yRaw + ', R = ' + r + ', ' +
-                (rec.hit ? 'попал' : 'мимо') + ', ' + formatDate(ts));
+            console.log('Added: X = ' + x + ', Y = ' + rec.yRaw + ', R = ' + r + ', ' +
+                (rec.hit ? 'hit' : 'miss') + ', ' + formatDate(ts));
             return rec;
         };
 

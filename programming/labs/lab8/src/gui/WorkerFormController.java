@@ -71,9 +71,9 @@ public class WorkerFormController {
             if (onSaveCallback != null) onSaveCallback.run();
             if (stage != null) stage.close();
         } catch (NumberFormatException e) {
-            showError("Проверьте числовые поля");
+            showError("Check the numeric fields");
         } catch (Exception e) {
-            showError("Ошибка сохранения");
+            showError("Save error");
         }
     }
 
@@ -103,14 +103,14 @@ public class WorkerFormController {
 
     private void showError(String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Ошибка");
+        alert.setTitle("Error");
         alert.setContentText(message);
         alert.showAndWait();
     }
 
     private void showInfo(String message) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Информация");
+        alert.setTitle("Information");
         alert.setContentText(message);
         alert.showAndWait();
     }

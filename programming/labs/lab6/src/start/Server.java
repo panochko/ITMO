@@ -11,12 +11,12 @@ public class Server {
     public static String nameOfCollection;
     public static void main(String[] args) throws IOException {
         if (args.length == 0) {
-            System.out.println(Color.RED + "доступные коллекции: ArrayList, TreeSet, LinkedHashMap, PriorityQueue");
+            System.out.println(Color.RED + "available collections: ArrayList, TreeSet, LinkedHashMap, PriorityQueue");
             return;
         }
         nameOfCollection = args[0];
         if (!nameOfCollection.equals("ArrayList") && !nameOfCollection.equals("TreeSet") && !nameOfCollection.equals("LinkedHashMap") && !nameOfCollection.equals("PriorityQueue")) {
-            System.out.println(Color.RED + "доступные коллекции: ArrayList, TreeSet, LinkedHashMap, PriorityQueue");
+            System.out.println(Color.RED + "available collections: ArrayList, TreeSet, LinkedHashMap, PriorityQueue");
             return;
         }
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
@@ -32,7 +32,7 @@ public class Server {
             try {
                 ServerManager.response(nameOfCollection);
             } catch (IOException e) {
-                System.out.println(Color.RED + "ошибка подключения к серверу");
+                System.out.println(Color.RED + "server connection error");
             } catch (ClassNotFoundException e) {
                 throw new RuntimeException(e);
             }

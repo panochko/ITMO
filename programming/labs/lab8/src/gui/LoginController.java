@@ -67,7 +67,7 @@ public class LoginController {
                 stage.setScene(scene);
             }
         } catch (IOException e) {
-            showError("Ошибка интерфейса");
+            showError("Interface error");
         }
     }
 
@@ -75,16 +75,16 @@ public class LoginController {
         if (usernameField == null || passwordField == null) return;
         String user = usernameField.getText().trim();
         String pass = passwordField.getText().trim();
-        if (!user.matches("s\\d{6}")) { showError("Формат ISU: sXXXXXX"); return; }
-        if (pass.isEmpty()) { showError("Введите пароль"); return; }
+        if (!user.matches("s\\d{6}")) { showError("ISU format: sXXXXXX"); return; }
+        if (pass.isEmpty()) { showError("Enter the password"); return; }
         try {
             if (ClientNetwork.authorize(user, pass)) {
                 openMainWindow(user, pass);
             } else {
-                showError("Неверные данные");
+                showError("Invalid credentials");
             }
         } catch (Exception e) {
-            showError("Ошибка сети");
+            showError("Network error");
         }
     }
 
@@ -110,7 +110,7 @@ public class LoginController {
                 stage.setMaximized(true);
             }
         } catch (IOException e) {
-            showError("Ошибка загрузки");
+            showError("Loading error");
         }
     }
 }

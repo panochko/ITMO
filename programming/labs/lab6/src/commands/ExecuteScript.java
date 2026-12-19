@@ -28,7 +28,7 @@ public final class ExecuteScript extends AbstractCommand {
     public void executeScript() {
         stringList.clear();
         findScripts(set);
-        System.out.print(Color.RESET + "В директории src/scripts скрипты: ");
+        System.out.print(Color.RESET + "Scripts in the src/scripts directory: ");
         for (String nameOfScript : set)
             System.out.print(nameOfScript + " ");
         System.out.println();
@@ -45,13 +45,13 @@ public final class ExecuteScript extends AbstractCommand {
                     stringList.add(line);
             }
         } catch (IOException e) {
-            System.out.println(Color.RED + "ошибка чтения файла");
+            System.out.println(Color.RED + "error reading the file");
         }
     }
     public void innerScript(String nameOfScript, String fileName) throws IOException {
         File file = new File("src/scripts/"+nameOfScript);
         if (!file.exists()) {
-            stringList.add("вложенный скрипт не найден: " + nameOfScript);
+            stringList.add("nested script not found: " + nameOfScript);
             return;
         }
         try (var bufferedReader = new BufferedReader(new FileReader(file))) {
@@ -67,7 +67,7 @@ public final class ExecuteScript extends AbstractCommand {
                     stringList.add(line);
             }
         } catch (IOException e) {
-            System.out.println(Color.RED + "ошибка чтения вложенного скрипта: " + e.getMessage());
+            System.out.println(Color.RED + "error reading the nested script: " + e.getMessage());
         }
     }
     public Worker parseAdd(String line, Collection<Worker> collection, Map<Integer, Worker> mapCollection) {

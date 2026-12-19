@@ -8,11 +8,11 @@ public final class Info extends AbstractCommand{
     public void execute(String arguments){
         if (arguments.equals("ArrayList") || arguments.equals("TreeSet") || arguments.equals("PriorityQueue")) {
             LocalDate localDate = LocalDate.now();
-            System.out.println("Тип коллекции: "+collection.getClass()+"\nДата инициализации: "+localDate+"\nКоличество элементов коллекции: "+collection.size());
+            System.out.println("Collection type: "+collection.getClass()+"\nInitialization date: "+localDate+"\nNumber of elements in the collection: "+collection.size());
         }
         else {
             LocalDate localDate = LocalDate.now();
-            System.out.println("Тип коллекции: "+mapCollection.getClass()+"\nДата инициализации: "+localDate+"\nКоличество элементов коллекции: "+mapCollection.size());
+            System.out.println("Collection type: "+mapCollection.getClass()+"\nInitialization date: "+localDate+"\nNumber of elements in the collection: "+mapCollection.size());
         }
     }
 }

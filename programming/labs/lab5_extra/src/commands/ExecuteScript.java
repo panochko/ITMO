@@ -42,7 +42,7 @@ public final class ExecuteScript extends AbstractCommand {
     @Override
     public void execute(String arguments) throws IOException {
         findScripts(list);
-        System.out.print("В директории src/scripts скрипты: ");
+        System.out.print("Scripts in the src/scripts directory: ");
         for (String nameOfScript : list)
             System.out.print(nameOfScript + " ");
         System.out.println();
@@ -77,18 +77,18 @@ public final class ExecuteScript extends AbstractCommand {
                             default -> throw new IOException();
                         }
                     } catch (IOException e) {
-                        System.out.println(Color.RED + "такой команды нет: " + line);
+                        System.out.println(Color.RED + "no such command: " + line);
                     }
                 }
             }
         } catch (IOException e) {
-            System.out.println(Color.RED + "ошибка чтения файла");
+            System.out.println(Color.RED + "error reading the file");
         }
     }
     private void innerScript(String nameOfScript, String fileName, String arguments) throws IOException {
         File file = new File("src/scripts/"+nameOfScript);
         if (!file.exists()) {
-            System.out.println(Color.RED + "вложенный скрипт не найден: " + nameOfScript);
+            System.out.println(Color.RED + "nested script not found: " + nameOfScript);
             System.out.print(Color.RESET);
             return;
         }
@@ -123,19 +123,19 @@ public final class ExecuteScript extends AbstractCommand {
                             default -> throw new IOException();
                         }
                     } catch (IOException e) {
-                        System.out.println(Color.RED + "такой команды нет: " + line);
+                        System.out.println(Color.RED + "no such command: " + line);
                     }
                 }
             }
         } catch (IOException e) {
-            System.out.println(Color.RED + "ошибка чтения вложенного скрипта: " + e.getMessage());
+            System.out.println(Color.RED + "error reading the nested script: " + e.getMessage());
         }
     }
     private static void parseAdd(String line) {
         String[] commandAdd = line.split(" ");
         String[] workerLine = commandAdd[2].split(",");
         if (workerLine.length != 11) {
-            System.out.println(Color.RED + "чтобы добавить работника, необходимо ввести 11 полей");
+            System.out.println(Color.RED + "to add a worker, you must enter 11 fields");
             return;
         }
         var workerName = ValidatorForCommand.checkNameAdd(workerLine[0]);
@@ -178,13 +178,13 @@ public final class ExecuteScript extends AbstractCommand {
             Worker.resetGenerator(collection);
             Worker worker = new Worker(workerName, coordinates, localDateTime, workerSalary, localDate, position, status, person);
             collection.add(worker);
-            System.out.println("Новый работник добавлен в коллекцию");
+            System.out.println("New worker added to the collection");
         }
         else {
             Worker.resetGenerator(mapCollection);
             Worker worker = new Worker(workerName, coordinates, localDateTime, workerSalary, localDate, position, status, person);
             mapCollection.put(worker.getId(), worker);
-            System.out.println("Новый работник добавлен в коллекцию");
+            System.out.println("New worker added to the collection");
         }
     }
 }

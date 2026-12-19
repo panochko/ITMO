@@ -15,11 +15,11 @@ public final class RemoveByID extends AbstractCommand {
         stringList.clear();
         if (mapCollection == null) {
             collection.removeIf(worker -> number == worker.getId());
-            stringList.add("Элемент с id " + number + " удален из коллекции");
+            stringList.add("Element with id " + number + " removed from the collection");
         }
         if (collection == null) {
             mapCollection.values().removeIf(worker -> number == worker.getId());
-            stringList.add("Элемент с id " + number + " удален из коллекции");
+            stringList.add("Element with id " + number + " removed from the collection");
         }
         return stringList;
     }

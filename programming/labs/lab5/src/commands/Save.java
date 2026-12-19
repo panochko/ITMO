@@ -14,15 +14,15 @@ public final class Save extends AbstractCommand{
     @Override
     public void execute(String arguments){
         Scanner scanner = new Scanner(System.in);
-        System.out.println(Color.RESET + "В директории src/start файл для сохранения коллекции - FileWorker.json");
+        System.out.println(Color.RESET + "In the src/start directory, the file for saving the collection is FileWorker.json");
         String fileName = ValidatorForCommand.checkSave(scanner);
         try (BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter("src/start/"+fileName))) {
             Gson gson = new GsonBuilder().setPrettyPrinting().create();
             String jsonSet = gson.toJson(set);
             bufferedWriter.write(jsonSet);
-            System.out.println(Color.RESET + "Коллекция сохранена!");
+            System.out.println(Color.RESET + "Collection saved!");
         } catch (IOException e) {
-            System.out.println(Color.RED + "такого файла нет");
+            System.out.println(Color.RED + "no such file");
         }
     }
 }

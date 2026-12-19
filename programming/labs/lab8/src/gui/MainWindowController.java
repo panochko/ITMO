@@ -155,7 +155,7 @@ public class MainWindowController {
                 stage.setMaximized(true);
             }
         } catch (IOException e) {
-            showAlert(Alert.AlertType.ERROR, "Ошибка", "Не удалось сменить язык");
+            showAlert(Alert.AlertType.ERROR, "Error", "Failed to change the language");
         }
     }
 
@@ -175,7 +175,7 @@ public class MainWindowController {
             workersData.setAll(list);
             drawVisualization();
         } catch (Exception e) {
-            showAlert(Alert.AlertType.ERROR, "Ошибка", "Не удалось загрузить данные");
+            showAlert(Alert.AlertType.ERROR, "Error", "Failed to load the data");
         }
     }
 
@@ -196,7 +196,7 @@ public class MainWindowController {
 
     @FXML private void handleRefresh() {
         loadWorkers();
-        showAlert(Alert.AlertType.INFORMATION, "Обновлено", "Данные обновлены");
+        showAlert(Alert.AlertType.INFORMATION, "Updated", "Data updated");
     }
 
     @FXML private void handleSort() {
@@ -218,7 +218,7 @@ public class MainWindowController {
     @FXML private void handleUpdate() {
         Worker selected = workersTable != null ? workersTable.getSelectionModel().getSelectedItem() : null;
         if (selected == null) {
-            showAlert(Alert.AlertType.WARNING, "Внимание", "Выберите работника для обновления");
+            showAlert(Alert.AlertType.WARNING, "Warning", "Select a worker to update");
             return;
         }
         GUIApplication.showWorkerFormDialog(selected, currentUser, currentPassword, this::loadWorkers);
@@ -227,23 +227,23 @@ public class MainWindowController {
     @FXML private void handleDelete() {
         Worker selected = workersTable != null ? workersTable.getSelectionModel().getSelectedItem() : null;
         if (selected == null) {
-            showAlert(Alert.AlertType.WARNING, "Внимание", "Выберите работника для удаления");
+            showAlert(Alert.AlertType.WARNING, "Warning", "Select a worker to delete");
             return;
         }
 
         Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
-        confirm.setTitle("Подтверждение");
-        confirm.setHeaderText("Удаление работника");
-        confirm.setContentText("Вы уверены, что хотите удалить \"" + selected.getName() + "\" (ID: " + selected.getId() + ")?");
+        confirm.setTitle("Confirmation");
+        confirm.setHeaderText("Delete worker");
+        confirm.setContentText("Are you sure you want to delete \"" + selected.getName() + "\" (ID: " + selected.getId() + ")?");
 
         confirm.showAndWait().ifPresent(response -> {
             if (response == ButtonType.OK) {
                 try {
                     String res = ClientNetwork.deleteWorker(selected.getId());
-                    showAlert(Alert.AlertType.INFORMATION, "Успех", res);
+                    showAlert(Alert.AlertType.INFORMATION, "Success", res);
                     loadWorkers();
                 } catch (Exception e) {
-                    showAlert(Alert.AlertType.ERROR, "Ошибка", "Не удалось удалить: " + e.getMessage());
+                    showAlert(Alert.AlertType.ERROR, "Error", "Failed to delete: " + e.getMessage());
                 }
             }
         });
@@ -251,18 +251,18 @@ public class MainWindowController {
 
     @FXML private void handleClear() {
         Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
-        confirm.setTitle("Подтверждение");
-        confirm.setHeaderText("Очистка коллекции");
-        confirm.setContentText("Вы уверены, что хотите удалить ВСЕХ своих работников?");
+        confirm.setTitle("Confirmation");
+        confirm.setHeaderText("Clear collection");
+        confirm.setContentText("Are you sure you want to delete ALL of your workers?");
 
         confirm.showAndWait().ifPresent(response -> {
             if (response == ButtonType.OK) {
                 try {
                     String res = ClientNetwork.clearWorkers();
-                    showAlert(Alert.AlertType.INFORMATION, "Успех", res);
+                    showAlert(Alert.AlertType.INFORMATION, "Success", res);
                     loadWorkers();
                 } catch (Exception e) {
-                    showAlert(Alert.AlertType.ERROR, "Ошибка", "Не удалось очистить: " + e.getMessage());
+                    showAlert(Alert.AlertType.ERROR, "Error", "Failed to clear: " + e.getMessage());
                 }
             }
         });
@@ -351,12 +351,12 @@ public class MainWindowController {
         if (w == null) return;
         StringBuilder info = new StringBuilder();
         info.append("ID: ").append(w.getId()).append("\n");
-        info.append("Имя: ").append(w.getName()).append("\n");
-        if (w.getCoordinates() != null) info.append("Координаты: ").append(w.getCoordinates()).append("\n");
-        info.append("Зарплата: ").append(w.getSalary()).append("\n");
-        if (w.getPosition() != null) info.append("Должность: ").append(w.getPosition()).append("\n");
-        if (w.getStatus() != null) info.append("Статус: ").append(w.getStatus()).append("\n");
-        if (w.getOwner() != null) info.append("Владелец: ").append(w.getOwner()).append("\n");
-        showAlert(Alert.AlertType.INFORMATION, "Информация о работнике", info.toString());
+        info.append("Name: ").append(w.getName()).append("\n");
+        if (w.getCoordinates() != null) info.append("Coordinates: ").append(w.getCoordinates()).append("\n");
+        info.append("Salary: ").append(w.getSalary()).append("\n");
+        if (w.getPosition() != null) info.append("Position: ").append(w.getPosition()).append("\n");
+        if (w.getStatus() != null) info.append("Status: ").append(w.getStatus()).append("\n");
+        if (w.getOwner() != null) info.append("Owner: ").append(w.getOwner()).append("\n");
+        showAlert(Alert.AlertType.INFORMATION, "Worker information", info.toString());
     }
 }

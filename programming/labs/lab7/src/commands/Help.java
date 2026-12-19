@@ -12,21 +12,21 @@ public final class Help extends AbstractCommand{
     @Override
     public List<String> executeWithoutArgs() {
         stringList.clear();
-        stringList.add("\thelp : доступные команды");
-        stringList.add("\tinfo : вывести в стандартный поток вывода информацию о коллекции");
-        stringList.add("\tshow : вывести в стандартный поток вывода все элементы коллекции в строковом представлении");
-        stringList.add("\tadd : добавить нового работника в коллекцию");
-        stringList.add("\tupdate id : обновить значение элемента коллекции, id которого равен заданному");
-        stringList.add("\tremove_by_id id : удалить элемент из коллекции по его id");
-        stringList.add("\tclear : очистить коллекцию");
-        stringList.add("\texecute_script : считать и исполнить скрипт из указанного файла");
-        stringList.add("\texit : завершить программу");
-        stringList.add("\tadd_if_max : добавить новый элемент в коллекцию, если его salary превышает salary наибольшего элемента этой коллекции");
-        stringList.add("\tadd_if_min : добавить новый элемент в коллекцию, если его salary меньше, чем у наименьшего элемента этой коллекции");
-        stringList.add("\tremove_greater salary : удалить из коллекции работников, у кого salary превышает определенной суммы");
-        stringList.add("\tmin_by_coordinates : вывести любой объект из коллекции, значение поля coordinates которого является минимальным");
-        stringList.add("\tfilter_contains_name name : вывести элементы, значение поля name которых содержит заданную подстроку");
-        stringList.add("\tfilter_starts_with_name name : вывести элементы, значение поля name которых начинается с заданной подстроки");
+        stringList.add("\thelp : available commands");
+        stringList.add("\tinfo : print information about the collection to standard output");
+        stringList.add("\tshow : print all elements of the collection as strings to standard output");
+        stringList.add("\tadd : add a new worker to the collection");
+        stringList.add("\tupdate id : update the collection element whose id equals the given one");
+        stringList.add("\tremove_by_id id : remove an element from the collection by its id");
+        stringList.add("\tclear : clear the collection");
+        stringList.add("\texecute_script : read and execute a script from the given file");
+        stringList.add("\texit : exit the program");
+        stringList.add("\tadd_if_max : add a new element to the collection if its salary exceeds the salary of the largest element in the collection");
+        stringList.add("\tadd_if_min : add a new element to the collection if its salary is less than that of the smallest element in the collection");
+        stringList.add("\tremove_greater salary : remove from the collection the workers whose salary exceeds the given amount");
+        stringList.add("\tmin_by_coordinates : print any object from the collection whose coordinates field is minimal");
+        stringList.add("\tfilter_contains_name name : print the elements whose name field contains the given substring");
+        stringList.add("\tfilter_starts_with_name name : print the elements whose name field starts with the given substring");
         return stringList;
     }
 }

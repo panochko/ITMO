@@ -55,8 +55,8 @@ public class GUIApplication extends Application {
 
     private static void showAlert() {
         javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.ERROR);
-        alert.setTitle("Ошибка");
-        alert.setContentText("Не удалось открыть форму");
+        alert.setTitle("Error");
+        alert.setContentText("Failed to open the form");
         alert.showAndWait();
     }
 

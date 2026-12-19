@@ -31,7 +31,7 @@ public class ClientNetwork {
             socket = new DatagramSocket();
             serverAddress = InetAddress.getByName(SERVER_ADDRESS);
         } catch (Exception e) {
-            System.err.println("Ошибка инициализации сети");
+            System.err.println("Network initialization error");
         }
     }
     private ClientNetwork() {
@@ -51,14 +51,14 @@ public class ClientNetwork {
         Add add = new Add("add");
         Container<Add> container = new Container<>(add, worker, new String[]{currentUser, currentPassword});
         Object response = sendRequest(container);
-        return response != null ? response.toString() : "Ошибка добавления";
+        return response != null ? response.toString() : "Add error";
     }
     public static String updateWorker(int id, Worker worker) throws IOException, ClassNotFoundException {
         Update update = new Update("update " + id);
         List<Integer> idList = List.of(id);
         Container<Update> container = Container.withWorkerAndIntegerList(update, worker, idList, new String[]{currentUser, currentPassword});
         Object response = sendRequest(container);
-        return response != null ? response.toString() : "Ошибка обновления";
+        return response != null ? response.toString() : "Update error";
     }
 
     public static String deleteWorker(int id) throws IOException, ClassNotFoundException {
@@ -66,13 +66,13 @@ public class ClientNetwork {
         List<Integer> idList = List.of(id);
         Container<RemoveByID> container = Container.withIntegerList(removeByID, idList, new String[]{currentUser, currentPassword});
         Object response = sendRequest(container);
-        return response != null ? response.toString() : "Ошибка удаления";
+        return response != null ? response.toString() : "Delete error";
     }
     public static String clearWorkers() throws IOException, ClassNotFoundException {
         Clear clear = new Clear("clear");
         Container<Clear> container = new Container<>(clear, new String[]{currentUser, currentPassword});
         Object response = sendRequest(container);
-        return response != null ? response.toString() : "Ошибка очистки";
+        return response != null ? response.toString() : "Clear error";
     }
     public static List<Worker> filterContainsName(String name) throws IOException, ClassNotFoundException {
         FilterContainsName filter = new FilterContainsName("filter_contains_name");
@@ -93,7 +93,7 @@ public class ClientNetwork {
         List<Integer> idList = List.of(id);
         Container<RemoveGreater> container = Container.withIntegerList(removeGreater, idList, new String[]{currentUser, currentPassword});
         Object response = sendRequest(container);
-        return response != null ? response.toString() : "Ошибка удаления";
+        return response != null ? response.toString() : "Delete error";
     }
     public static List<Worker> minByCoordinates() throws IOException, ClassNotFoundException {
         MinByCoordinates minByCoordinates = new MinByCoordinates("min_by_coordinates");
@@ -129,13 +129,13 @@ public class ClientNetwork {
                 Object response = ois.readObject();
                 future.complete(response);
             } catch (IOException e) {
-                System.err.println("Ошибка ввода-вывода: " + e.getMessage());
+                System.err.println("I/O error: " + e.getMessage());
                 future.completeExceptionally(e);
             } catch (ClassNotFoundException e) {
-                System.err.println("Класс не найден: " + e.getMessage());
+                System.err.println("Class not found: " + e.getMessage());
                 future.completeExceptionally(e);
             } catch (Exception e) {
-                System.err.println("Неожиданная ошибка: " + e.getMessage());
+                System.err.println("Unexpected error: " + e.getMessage());
                 future.completeExceptionally(e);
             }
         });

@@ -63,7 +63,7 @@ public class ServerManager {
                 AbstractCommand.getCollection().addAll(dbData);
             if (AbstractCommand.getMapCollection() != null)
                 dbData.forEach(worker -> AbstractCommand.getMapCollection().put(worker.getId(), worker));
-            logger.info("Коллекция загружена из БД. Количество элементов: {}", dbData.size());
+            logger.info("Collection loaded from the DB. Number of elements: {}", dbData.size());
         } finally {
             WRITE_LOCK.unlock();
         }
@@ -84,7 +84,7 @@ public class ServerManager {
                          var objectInputStream = new ObjectInputStream(byteArrayInputStream)) {
                         Object object = objectInputStream.readObject();
                         if (!(object instanceof Container<? extends AbstractCommand> container)) {
-                            String errorMessage = Color.RED + "получен объект типа " + object.getClass() + ", ожидался Container";
+                            String errorMessage = Color.RED + "received an object of type " + object.getClass() + ", expected Container";
                             sendingPool.submit(() -> {
                                 try {
                                     sendResponse(errorMessage, inetAddress, clientPort, datagramSocket);
@@ -128,19 +128,19 @@ public class ServerManager {
                                             } finally {
                                                 WRITE_LOCK.unlock();
                                             }
-                                            sendResponse(Color.BLUE + "работник с id " + id + " удалён", inetAddress, clientPort, datagramSocket);
+                                            sendResponse(Color.BLUE + "worker with id " + id + " removed", inetAddress, clientPort, datagramSocket);
                                         } else {
-                                            sendResponse(Color.BLUE + "работника с id " + id + " не существует или он вам не принадлежит", inetAddress, clientPort, datagramSocket);
+                                            sendResponse(Color.BLUE + "worker with id " + id + " does not exist or does not belong to you", inetAddress, clientPort, datagramSocket);
                                         }
                                     } catch (SQLException e) {
-                                        sendResponse(Color.RED + "ошибка PostgreSQL: " + e.getMessage(), inetAddress, clientPort, datagramSocket);
+                                        sendResponse(Color.RED + "PostgreSQL error: " + e.getMessage(), inetAddress, clientPort, datagramSocket);
                                     }
                                 }
                                 else if (commandName.matches("update [0-9]+")) {
                                     Integer id = container.getIntegerList().getFirst();
                                     Worker newWorker = container.getWorker();
                                     if (newWorker == null) {
-                                        sendResponse(Color.GREY + "не переданы данные для обновления", inetAddress, clientPort, datagramSocket);
+                                        sendResponse(Color.GREY + "no data provided for the update", inetAddress, clientPort, datagramSocket);
                                         return;
                                     }
                                     String owner = container.getUserArray()[0];
@@ -168,12 +168,12 @@ public class ServerManager {
                                             } finally {
                                                 WRITE_LOCK.unlock();
                                             }
-                                            sendResponse(Color.BLUE + "работник с id " + id + " обновлён", inetAddress, clientPort, datagramSocket);
+                                            sendResponse(Color.BLUE + "worker with id " + id + " updated", inetAddress, clientPort, datagramSocket);
                                         } else {
-                                            sendResponse(Color.BLUE + "работник с id " + id + " не найден или не принадлежит вам", inetAddress, clientPort, datagramSocket);
+                                            sendResponse(Color.BLUE + "worker with id " + id + " not found or does not belong to you", inetAddress, clientPort, datagramSocket);
                                         }
                                     } catch (SQLException e) {
-                                        sendResponse(Color.RED + "ошибка PostgreSQL: " + e.getMessage(), inetAddress, clientPort, datagramSocket);
+                                        sendResponse(Color.RED + "PostgreSQL error: " + e.getMessage(), inetAddress, clientPort, datagramSocket);
                                     }
                                 }
                                 else if (commandName.matches("remove_greater [0-9]+")) {
@@ -194,9 +194,9 @@ public class ServerManager {
                                                 WRITE_LOCK.unlock();
                                             }
                                         }
-                                        sendResponse("удалено работников: " + deleted, inetAddress, clientPort, datagramSocket);
+                                        sendResponse("workers removed: " + deleted, inetAddress, clientPort, datagramSocket);
                                     } catch (SQLException e) {
-                                        sendResponse(Color.RED + "ошибка PostgreSQL: " + e.getMessage(), inetAddress, clientPort, datagramSocket);
+                                        sendResponse(Color.RED + "PostgreSQL error: " + e.getMessage(), inetAddress, clientPort, datagramSocket);
                                     }
                                 }
                                 else if (commandName.matches("execute_script( [A-Za-zА-Яа-я0-9_.]*)?")) {
@@ -210,7 +210,7 @@ public class ServerManager {
                                                 String response = handleAdd(container, AbstractCommand.getCollection(), AbstractCommand.getMapCollection());
                                                 sendResponse(response, inetAddress, clientPort, datagramSocket);
                                             } catch (SQLException e) {
-                                                sendResponse(Color.RED + "ошибка PostgreSQL: " + e.getMessage(), inetAddress, clientPort, datagramSocket);
+                                                sendResponse(Color.RED + "PostgreSQL error: " + e.getMessage(), inetAddress, clientPort, datagramSocket);
                                             }
                                         }
                                         case "add_if_max" -> {
@@ -218,7 +218,7 @@ public class ServerManager {
                                                 String response = handleAddIfMax(container, AbstractCommand.getCollection(), AbstractCommand.getMapCollection());
                                                 sendResponse(response, inetAddress, clientPort, datagramSocket);
                                             } catch (SQLException e) {
-                                                sendResponse(Color.RED + "ошибка PostgreSQL: " + e.getMessage(), inetAddress, clientPort, datagramSocket);
+                                                sendResponse(Color.RED + "PostgreSQL error: " + e.getMessage(), inetAddress, clientPort, datagramSocket);
                                             }
                                         }
                                         case "add_if_min" -> {
@@ -226,7 +226,7 @@ public class ServerManager {
                                                 String response = handleAddIfMin(container, AbstractCommand.getCollection(), AbstractCommand.getMapCollection());
                                                 sendResponse(response, inetAddress, clientPort, datagramSocket);
                                             } catch (SQLException e) {
-                                                sendResponse(Color.RED + "ошибка PostgreSQL: " + e.getMessage(), inetAddress, clientPort, datagramSocket);
+                                                sendResponse(Color.RED + "PostgreSQL error: " + e.getMessage(), inetAddress, clientPort, datagramSocket);
                                             }
                                         }
                                         case "clear" -> {
@@ -243,9 +243,9 @@ public class ServerManager {
                                                 } finally {
                                                     WRITE_LOCK.unlock();
                                                 }
-                                                sendResponse(Color.BLUE + "коллекция очищена (ваши элементы)", inetAddress, clientPort, datagramSocket);
+                                                sendResponse(Color.BLUE + "collection cleared (your elements)", inetAddress, clientPort, datagramSocket);
                                             } catch (SQLException e) {
-                                                sendResponse(Color.RED + "ошибка PostgreSQL: " + e.getMessage(), inetAddress, clientPort, datagramSocket);
+                                                sendResponse(Color.RED + "PostgreSQL error: " + e.getMessage(), inetAddress, clientPort, datagramSocket);
                                             }
                                         }
                                         case "help" -> {
@@ -304,7 +304,7 @@ public class ServerManager {
                             } catch (Exception e) {
                                 logger.error("Error processing command", e);
                                 try {
-                                    sendResponse(Color.RED + "ошибка обработки: " + e.getMessage(), inetAddress, clientPort, datagramSocket);
+                                    sendResponse(Color.RED + "processing error: " + e.getMessage(), inetAddress, clientPort, datagramSocket);
                                 } catch (IOException ex) {
                                     logger.error("Error sending error response", ex);
                                 }
@@ -352,7 +352,7 @@ public class ServerManager {
 
     private static String handleAdd(Container<? extends AbstractCommand> container, Collection<Worker> collection, Map<Integer, Worker> mapCollection) throws SQLException {
         Worker worker = container.getWorker();
-        if (worker == null) return Color.GREY + "пустые данные работника";
+        if (worker == null) return Color.GREY + "empty worker data";
         String[] userArray = container.getUserArray();
         Worker saved = saveWorkerToDB(worker, userArray[0], userArray[1]);
         WRITE_LOCK.lock();
@@ -362,15 +362,15 @@ public class ServerManager {
         } finally {
             WRITE_LOCK.unlock();
         }
-        return Color.BLUE + "работник с id " + saved.getId() + " добавлен в коллекцию";
+        return Color.BLUE + "worker with id " + saved.getId() + " added to the collection";
     }
 
     private static String handleAddIfMax(Container<?> container, Collection<Worker> collection, Map<Integer, Worker> mapCollection) throws SQLException {
         Worker worker = container.getWorker();
-        if (worker == null) return Color.GREY + "пустые данные работника";
+        if (worker == null) return Color.GREY + "empty worker data";
         String[] userArray = container.getUserArray();
         Worker saved = saveMaxWorkerToDB(worker, userArray[0], userArray[1]);
-        if (saved == null) return Color.GREY + "работник с salary " + worker.getSalary() + " не добавлен (не больше максимума)";
+        if (saved == null) return Color.GREY + "worker with salary " + worker.getSalary() + " not added (not greater than the maximum)";
         WRITE_LOCK.lock();
         try {
             if (mapCollection == null) collection.add(saved);
@@ -378,15 +378,15 @@ public class ServerManager {
         } finally {
             WRITE_LOCK.unlock();
         }
-        return Color.BLUE + "работник с id " + saved.getId() + " добавлен в коллекцию";
+        return Color.BLUE + "worker with id " + saved.getId() + " added to the collection";
     }
 
     private static String handleAddIfMin(Container<?> container, Collection<Worker> collection, Map<Integer, Worker> mapCollection) throws SQLException {
         Worker worker = container.getWorker();
-        if (worker == null) return Color.GREY + "пустые данные работника";
+        if (worker == null) return Color.GREY + "empty worker data";
         String[] userArray = container.getUserArray();
         Worker saved = saveMinWorkerToDB(worker, userArray[0], userArray[1]);
-        if (saved == null) return Color.GREY + "работник с salary " + worker.getSalary() + " не добавлен (не меньше минимума)";
+        if (saved == null) return Color.GREY + "worker with salary " + worker.getSalary() + " not added (not less than the minimum)";
         WRITE_LOCK.lock();
         try {
             if (mapCollection == null) collection.add(saved);
@@ -394,7 +394,7 @@ public class ServerManager {
         } finally {
             WRITE_LOCK.unlock();
         }
-        return Color.BLUE + "работник с id " + saved.getId() + " добавлен в коллекцию";
+        return Color.BLUE + "worker with id " + saved.getId() + " added to the collection";
     }
 
     private static Worker saveWorkerToDB(Worker worker, String username, String password) throws SQLException {
@@ -415,7 +415,7 @@ public class ServerManager {
             ps.setString(6, convertToJson(worker.getPerson()));
             ps.setString(7, username);
             try (var rs = ps.executeQuery()) {
-                if (!rs.next()) throw new SQLException("Не удалось получить сгенерированный id");
+                if (!rs.next()) throw new SQLException("Failed to get the generated id");
                 generatedId = rs.getInt("id");
             }
         }
@@ -425,7 +425,7 @@ public class ServerManager {
             ps.setInt(1, generatedId);
             try (var rs = ps.executeQuery()) {
                 if (rs.next()) return mapResultSetToWorker(rs);
-                throw new SQLException("Работник с id " + generatedId + " не найден после вставки");
+                throw new SQLException("Worker with id " + generatedId + " not found after insertion");
             }
         }
     }
@@ -481,7 +481,7 @@ public class ServerManager {
         try {
             return gson.fromJson(json, Coordinates.class);
         } catch (JsonSyntaxException e) {
-            throw new SQLException("Ошибка парсинга JSON координат: " + json, e);
+            throw new SQLException("Error parsing coordinates JSON: " + json, e);
         }
     }
 
@@ -489,7 +489,7 @@ public class ServerManager {
         try {
             return gson.fromJson(json, Person.class);
         } catch (JsonSyntaxException e) {
-            throw new SQLException("Ошибка парсинга JSON person: " + json, e);
+            throw new SQLException("Error parsing person JSON: " + json, e);
         }
     }
 
@@ -539,14 +539,14 @@ public class ServerManager {
                     Worker w = executor.parseAddIfMax(cmd, AbstractCommand.getCollection(), AbstractCommand.getMapCollection());
                     responses.add(scriptAddIfMax(cmd, w, userArray[0], userArray[1]));
                 } catch (NoSuchElementException e) {
-                    responses.add(Color.GREY + "команда " + cmd + " не выполнена, коллекция пуста");
+                    responses.add(Color.GREY + "command " + cmd + " was not executed, the collection is empty");
                 }
             } else if (cmd.matches("add_if_min [0-9A-Za-z-,]+")) {
                 try {
                     Worker w = executor.parseAddIfMin(cmd, AbstractCommand.getCollection(), AbstractCommand.getMapCollection());
                     responses.add(scriptAddIfMin(cmd, w, userArray[0], userArray[1]));
                 } catch (NoSuchElementException e) {
-                    responses.add(Color.GREY + "команда " + cmd + " не выполнена, коллекция пуста");
+                    responses.add(Color.GREY + "command " + cmd + " was not executed, the collection is empty");
                 }
             } else if (cmd.equals("clear")) {
                 responses.add(scriptClear(userArray[0], userArray[1]));
@@ -564,7 +564,7 @@ public class ServerManager {
     }
 
     private static String scriptAdd(String cmd, Worker w, String user, String pass) throws SQLException {
-        if (w == null) return Color.GREY + "команда " + cmd + " не выполнена";
+        if (w == null) return Color.GREY + "command " + cmd + " was not executed";
         Worker saved = saveWorkerToDB(w, user, pass);
         WRITE_LOCK.lock();
         try {
@@ -573,13 +573,13 @@ public class ServerManager {
         } finally {
             WRITE_LOCK.unlock();
         }
-        return Color.BLUE + "работник с id " + saved.getId() + " добавлен в коллекцию";
+        return Color.BLUE + "worker with id " + saved.getId() + " added to the collection";
     }
 
     private static String scriptAddIfMax(String cmd, Worker w, String user, String pass) throws SQLException {
-        if (w == null) return Color.GREY + "команда " + cmd + " не выполнена";
+        if (w == null) return Color.GREY + "command " + cmd + " was not executed";
         Worker saved = saveMaxWorkerToDB(w, user, pass);
-        if (saved == null) return Color.GREY + "работник с salary " + w.getSalary() + " не добавлен";
+        if (saved == null) return Color.GREY + "worker with salary " + w.getSalary() + " not added";
         WRITE_LOCK.lock();
         try {
             if (AbstractCommand.getCollection() != null) AbstractCommand.getCollection().add(saved);
@@ -587,13 +587,13 @@ public class ServerManager {
         } finally {
             WRITE_LOCK.unlock();
         }
-        return Color.BLUE + "работник с id " + saved.getId() + " добавлен в коллекцию";
+        return Color.BLUE + "worker with id " + saved.getId() + " added to the collection";
     }
 
     private static String scriptAddIfMin(String cmd, Worker w, String user, String pass) throws SQLException {
-        if (w == null) return Color.GREY + "команда " + cmd + " не выполнена";
+        if (w == null) return Color.GREY + "command " + cmd + " was not executed";
         Worker saved = saveMinWorkerToDB(w, user, pass);
-        if (saved == null) return Color.GREY + "работник с salary " + w.getSalary() + " не добавлен";
+        if (saved == null) return Color.GREY + "worker with salary " + w.getSalary() + " not added";
         WRITE_LOCK.lock();
         try {
             if (AbstractCommand.getCollection() != null) AbstractCommand.getCollection().add(saved);
@@ -601,7 +601,7 @@ public class ServerManager {
         } finally {
             WRITE_LOCK.unlock();
         }
-        return Color.BLUE + "работник с id " + saved.getId() + " добавлен в коллекцию";
+        return Color.BLUE + "worker with id " + saved.getId() + " added to the collection";
     }
 
     private static List<String> scriptFilterContainsName(String pattern, String user, String pass) throws SQLException {
@@ -630,9 +630,9 @@ public class ServerManager {
                 } finally {
                     WRITE_LOCK.unlock();
                 }
-                return Color.BLUE + "работник с id " + id + " удалён";
+                return Color.BLUE + "worker with id " + id + " removed";
             }
-            return Color.BLUE + "работника с id " + id + " не существует или он вам не принадлежит";
+            return Color.BLUE + "worker with id " + id + " does not exist or does not belong to you";
         }
     }
 
@@ -651,7 +651,7 @@ public class ServerManager {
                     WRITE_LOCK.unlock();
                 }
             }
-            return "удалено работников: " + deleted;
+            return "workers removed: " + deleted;
         }
     }
 
@@ -667,7 +667,7 @@ public class ServerManager {
             } finally {
                 WRITE_LOCK.unlock();
             }
-            return Color.BLUE + "коллекция очищена (ваши элементы)";
+            return Color.BLUE + "collection cleared (your elements)";
         }
     }
 

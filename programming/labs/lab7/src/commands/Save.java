@@ -21,7 +21,7 @@ public final class Save extends AbstractCommand{
                 String jsonSet = gson.toJson(collection);
                 bufferedWriter.write(jsonSet);
             } catch (IOException e) {
-                System.out.println(Color.RED + "такого файла нет");
+                System.out.println(Color.RED + "no such file");
             }
         }
         if (collection == null) {
@@ -30,7 +30,7 @@ public final class Save extends AbstractCommand{
                 String jsonSet = gson.toJson(mapCollection);
                 bufferedWriter.write(jsonSet);
             } catch (IOException e) {
-                System.out.println(Color.RED + "такого файла нет");
+                System.out.println(Color.RED + "no such file");
             }
         }
     }

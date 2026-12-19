@@ -10,9 +10,9 @@ import java.util.*;
 public class Request {
     public static void request(Container<? extends AbstractCommand> container, List<String> hosts) throws IOException {
         if (container == null)
-            throw new IllegalArgumentException(Color.RED + "контейнер не может быть null");
+            throw new IllegalArgumentException(Color.RED + "container cannot be null");
         if (hosts == null || hosts.isEmpty())
-            throw new IllegalArgumentException(Color.RED + "список хостов не может быть пустым");
+            throw new IllegalArgumentException(Color.RED + "host list cannot be empty");
         String cmdName = container.getCommand().getCommandName();
         boolean isMutating = !Set.of("help", "info", "show", "min_by_coordinates", "filter_contains_name", "filter_starts_with_name").contains(cmdName);
         InetAddress firstAddress = null;
@@ -47,25 +47,25 @@ public class Request {
                      var ois = new ObjectInputStream(bais)) {
                     response = ois.readObject();
                 } catch (ClassNotFoundException e) {
-                    System.err.println(Color.RED + "ошибка десериализации ответа: " + e.getMessage());
+                    System.err.println(Color.RED + "response deserialization error: " + e.getMessage());
                 }
                 firstAddress = address;
                 firstPort = port;
                 sentToAny = true;
                 break;
             } catch (IOException e) {
-                //пробуем следующий сервер
+                //try the next server
             }
         }
 
         if (!sentToAny)
-            throw new IOException(Color.RED + "ни один сервер из списка не доступен");
+            throw new IOException(Color.RED + "none of the servers in the list is available");
         if (cmdName.equals("exit")) return;
-        System.out.println(Color.RESET + "запрос отправлен, ожидаем ответ...");
-        System.out.println(Color.RESET + "ответ получен, размер: " + (response != null ? response.toString().length() : 0));
+        System.out.println(Color.RESET + "request sent, waiting for a response...");
+        System.out.println(Color.RESET + "response received, size: " + (response != null ? response.toString().length() : 0));
         if (response instanceof List<?> list) {
             if (list.isEmpty())
-                System.out.println(Color.GREY + "пустой ответ от сервера");
+                System.out.println(Color.GREY + "empty response from the server");
             else {
                 for (Object line : list)
                     System.out.println(Color.BLUE + line);
@@ -94,7 +94,7 @@ public class Request {
                     DatagramPacket receivePacket = new DatagramPacket(receiveBuff, receiveBuff.length);
                     socket.receive(receivePacket);
                 } catch (IOException e) {
-                    System.err.println(Color.RED + "не удалось синхронизировать с сервером " + hostPort + ": " + e.getMessage());
+                    System.err.println(Color.RED + "failed to synchronize with server " + hostPort + ": " + e.getMessage());
                 }
             }
         }

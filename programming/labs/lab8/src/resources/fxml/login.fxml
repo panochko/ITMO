@@ -30,7 +30,7 @@
             <Separator/>
 
             <HBox alignment="CENTER" spacing="10">
-                <Label text="Язык:"/>
+                <Label text="Language:"/>
                 <ChoiceBox fx:id="languageChoice"/>
             </HBox>
         </VBox>

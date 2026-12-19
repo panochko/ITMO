@@ -19,7 +19,7 @@ public class Main {
                 default -> throw new IOException();
             }
         } catch (IOException e) {
-            System.out.println(Color.RED + "доступные коллекции: ArrayList, TreeSet, LinkedHashMap, PriorityQueue");
+            System.out.println(Color.RED + "available collections: ArrayList, TreeSet, LinkedHashMap, PriorityQueue");
         }
     }
 }

@@ -12,25 +12,25 @@ public class ValidatorForCommand {
 
     public static int checkUpdate(Scanner scanner, Map<Integer, Worker> map){
         while (true) {
-            System.out.print(Color.RESET + "Введите id работника, у которого хотите поменять параметры: ");
+            System.out.print(Color.RESET + "Enter the id of the worker whose fields you want to change: ");
             String input = scanner.nextLine();
             if (input.trim().isEmpty()) {
-                System.out.println(Color.RED + "id не может быть пустым");
+                System.out.println(Color.RED + "id cannot be empty");
                 continue;
             }
             try {
                 return Integer.parseInt(input);
             } catch (NumberFormatException e) {
-                System.out.println(Color.RED + "доступные id: "+map.keySet());
+                System.out.println(Color.RED + "available ids: "+map.keySet());
             }
         }
     }
     public static String checkExecuteScript(Scanner scanner, Set<String> set) {
         while (true) {
-            System.out.print(Color.RESET + "Введите название скрипта: "); // введите путь до файла: src/scanner.nextLine()
+            System.out.print(Color.RESET + "Enter the script name: "); // enter the file path: src/scanner.nextLine()
             String fileName = scanner.nextLine().trim();
             if (fileName.trim().isEmpty()){
-                System.out.println(Color.RED + "название скрипта не может быть пустым");
+                System.out.println(Color.RED + "script name cannot be empty");
                 continue;
             }
             try {
@@ -39,16 +39,16 @@ public class ValidatorForCommand {
                 else
                     throw new IOException();
             } catch (IOException e) {
-                System.out.println(Color.RED + "нет такого скрипта");
+                System.out.println(Color.RED + "no such script");
             }
         }
     }
     public static String checkSave(Scanner scanner){
         while (true) {
-            System.out.print(Color.RESET + "Введите название файла: ");
+            System.out.print(Color.RESET + "Enter the file name: ");
             String fileName = scanner.nextLine();
             if (fileName.trim().isEmpty()){
-                System.out.println(Color.RED + "название файла не может быть пустым");
+                System.out.println(Color.RED + "file name cannot be empty");
                 continue;
             }
             try {
@@ -57,7 +57,7 @@ public class ValidatorForCommand {
                 else
                     throw new IOException();
             } catch (IOException e) {
-                System.out.println(Color.RED + "файл для сохранения коллекции - FileWorker.json");
+                System.out.println(Color.RED + "the file for saving the collection is FileWorker.json");
             }
         }
     }
@@ -71,7 +71,7 @@ public class ValidatorForCommand {
             else
                 throw new IOException();
         } catch (IOException e) {
-            System.out.println(Color.RED + "имя может содержать только буквы. измените первое поле");
+            System.out.println(Color.RED + "name can only contain letters. change the first field");
         }
         return null;
     }
@@ -82,7 +82,7 @@ public class ValidatorForCommand {
             else
                 throw new NumberFormatException();
         } catch (NumberFormatException e) {
-            System.out.println(Color.RED + "первая координата может содержать только цифры. число должно быть целым. измените второе поле");
+            System.out.println(Color.RED + "the first coordinate can only contain digits. the number must be an integer. change the second field");
         }
         return null;
     }
@@ -93,7 +93,7 @@ public class ValidatorForCommand {
             else
                 throw new NumberFormatException();
         } catch (NumberFormatException e) {
-            System.out.println(Color.RED + "вторая координата может содержать только цифры и должна быть не больше 274. число должно быть дробным. измените третье поле");
+            System.out.println(Color.RED + "the second coordinate can only contain digits and must be at most 274. the number must be a decimal. change the third field");
         }
         return null;
     }
@@ -104,7 +104,7 @@ public class ValidatorForCommand {
             else
                 throw new NumberFormatException();
         } catch (NumberFormatException e) {
-            System.out.println(Color.RED + "зарплата не может быть пустой и не должна быть меньше 0. число должно быть целым. измените четвертое поле");
+            System.out.println(Color.RED + "salary cannot be empty or less than 0. the number must be an integer. change the fourth field");
         }
         return null;
     }
@@ -112,7 +112,7 @@ public class ValidatorForCommand {
         try {
             return Position.valueOf(string.toUpperCase());
         } catch (IllegalArgumentException e) {
-            System.out.println(Color.RED + "доступные должности: DEVELOPER LEAD_DEVELOPER BAKER MANAGER_OF_CLEANING\nизмените пятое поле");
+            System.out.println(Color.RED + "available positions: DEVELOPER LEAD_DEVELOPER BAKER MANAGER_OF_CLEANING\nchange the fifth field");
         }
         return null;
     }
@@ -120,7 +120,7 @@ public class ValidatorForCommand {
         try {
             return Status.valueOf(string.toUpperCase());
         } catch (IllegalArgumentException e) {
-            System.out.println(Color.RED + "доступные статусы: FIRED HIRED RECOMMENDED_FOR_PROMOTION REGULAR PROBATION\nизмените шестое поле");
+            System.out.println(Color.RED + "available statuses: FIRED HIRED RECOMMENDED_FOR_PROMOTION REGULAR PROBATION\nchange the sixth field");
         }
         return null;
     }
@@ -131,7 +131,7 @@ public class ValidatorForCommand {
             else
                 throw new NumberFormatException();
         } catch (NumberFormatException e) {
-            System.out.println(Color.RED + "вес - дробное число. измените седьмое поле");
+            System.out.println(Color.RED + "weight is a decimal number. change the seventh field");
         }
         return null;
     }
@@ -139,7 +139,7 @@ public class ValidatorForCommand {
         try {
             return Integer.parseInt(string);
         } catch (NumberFormatException e) {
-            System.out.println(Color.RED + "первая координата локации должна быть целым числом. измените восьмое поле");
+            System.out.println(Color.RED + "the first location coordinate must be an integer. change the eighth field");
         }
         return null;
     }
@@ -147,7 +147,7 @@ public class ValidatorForCommand {
         try {
             return Long.parseLong(string);
         } catch (NumberFormatException e) {
-            System.out.println(Color.RED + "вторая координата локации должна быть целым числом. измените девятое поле");
+            System.out.println(Color.RED + "the second location coordinate must be an integer. change the ninth field");
         }
         return null;
     }
@@ -155,7 +155,7 @@ public class ValidatorForCommand {
         try {
             return Long.parseLong(string);
         } catch (NumberFormatException e) {
-            System.out.println(Color.RED + "третья координата локации должна быть целым числом. измените десятое поле");
+            System.out.println(Color.RED + "the third location coordinate must be an integer. change the tenth field");
         }
         return null;
     }
@@ -166,7 +166,7 @@ public class ValidatorForCommand {
             else
                 throw new IOException();
         } catch (IOException e) {
-            System.out.println(Color.RED + "название локации может содержать только буквы. измените одиннадцатое поле");
+            System.out.println(Color.RED + "location name can only contain letters. change the eleventh field");
         }
         return null;
     }

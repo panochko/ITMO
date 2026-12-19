@@ -19,9 +19,9 @@ public final class Info extends AbstractCommand{
         stringList.clear();
         LocalDate localDate = LocalDate.now();
         if (mapCollection == null)
-            stringList.add("Тип коллекции: "+collection.getClass()+"\nДата инициализации: "+localDate+"\nКоличество элементов коллекции: "+collection.size());
+            stringList.add("Collection type: "+collection.getClass()+"\nInitialization date: "+localDate+"\nNumber of elements in the collection: "+collection.size());
         if (collection == null)
-            stringList.add("Тип коллекции: " + mapCollection.getClass() + "\nДата инициализации: " + localDate + "\nКоличество элементов коллекции: " + mapCollection.size());
+            stringList.add("Collection type: " + mapCollection.getClass() + "\nInitialization date: " + localDate + "\nNumber of elements in the collection: " + mapCollection.size());
         return stringList;
     }
 }

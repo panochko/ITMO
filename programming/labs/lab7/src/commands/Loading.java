@@ -39,6 +39,6 @@ public final class Loading extends AbstractCommand{
             if (collection == null)
                 mapCollection.putAll(loadedMap);
         } else
-            throw new IOException(Color.RED + "неизвестный формат JSON");
+            throw new IOException(Color.RED + "unknown JSON format");
     }
 }

@@ -11,8 +11,8 @@ public class Server {
 
     public static void main(String[] args) throws IOException {
         if (args.length < 3) {
-            System.out.println(Color.RED + "использование: java Server <коллекция> <логин_БД> <пароль_БД>");
-            System.out.println(Color.RED + "доступные коллекции: ArrayList, TreeSet, LinkedHashMap, PriorityQueue");
+            System.out.println(Color.RED + "usage: java Server <collection> <db_login> <db_password>");
+            System.out.println(Color.RED + "available collections: ArrayList, TreeSet, LinkedHashMap, PriorityQueue");
             return;
         }
         nameOfCollection = args[0];
@@ -20,14 +20,14 @@ public class Server {
         dbPass = args[2];
         if (!nameOfCollection.equals("ArrayList") && !nameOfCollection.equals("TreeSet") &&
                 !nameOfCollection.equals("LinkedHashMap") && !nameOfCollection.equals("PriorityQueue")) {
-            System.out.println(Color.RED + "доступные коллекции: ArrayList, TreeSet, LinkedHashMap, PriorityQueue");
+            System.out.println(Color.RED + "available collections: ArrayList, TreeSet, LinkedHashMap, PriorityQueue");
             return;
         }
         Thread thread = new Thread(() -> {
             try {
                 ServerManager.response(nameOfCollection, dbUser, dbPass);
             } catch (IOException e) {
-                System.out.println(Color.RED + "ошибка подключения к серверу");
+                System.out.println(Color.RED + "server connection error");
             } catch (ClassNotFoundException | SQLException e) {
                 throw new RuntimeException(e);
             }

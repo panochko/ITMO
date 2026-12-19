@@ -25,20 +25,20 @@ public final class Add extends AbstractCommand{
         LocalDateTime localDateTime = LocalDateTime.now();
         int salary = ValidatorSE.checkSalary(scanner);
         LocalDate localDate = LocalDate.now();
-        System.out.print("Доступные должности: ");
+        System.out.print("Available positions: ");
         for (byte i = 0; i < Position.values().length; i++) {
             System.out.print(Position.values()[i] + " ");
         }
         System.out.println();
         Position position = ValidatorSE.checkPosition(scanner);
-        System.out.print("Доступные статусы: ");
+        System.out.print("Available statuses: ");
         for (byte i = 0; i < Status.values().length; i++) {
             System.out.print(Status.values()[i] + " ");
         }
         System.out.println();
         Status status = ValidatorSE.checkStatus(scanner);
         double weight = ValidatorSE.checkWeight(scanner);
-        System.out.println("Адрес работника...");
+        System.out.println("Worker's address...");
         Integer xLocation = ValidatorSE.checkFirstCoordinateOfLocation(scanner);
         long yLocation = ValidatorSE.checkSecondCoordinateOfLocation(scanner);
         long zLocation = ValidatorSE.checkThirdCoordinateOfLocation(scanner);

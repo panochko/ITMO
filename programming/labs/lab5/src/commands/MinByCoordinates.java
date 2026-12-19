@@ -10,7 +10,7 @@ public final class MinByCoordinates extends  AbstractCommand{
     @Override
     public void execute(String arguments){
         if (set.isEmpty()){
-            System.out.println(Color.RED + "в коллекции нет элементов");
+            System.out.println(Color.RED + "the collection has no elements");
             System.out.print(Color.RESET);
             return;
         }

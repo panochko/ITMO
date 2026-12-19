@@ -26,24 +26,24 @@ public final class AddIfMin extends AbstractCommand{
                     for (Worker workerOfSet : collection) {map.put(workerOfSet.getSalary(), workerOfSet);}
                     int lowerestSalary = Collections.min(map.keySet());
                     if (salary >= lowerestSalary){
-                        System.out.println(Color.RED + "элемент не будет добавлен, так как зарплата нового работника не меньше минимальной зарплаты работника в коллекции");
+                        System.out.println(Color.RED + "the element will not be added because the new worker's salary is not less than the minimum salary in the collection");
                         return;
                     }
                     LocalDate localDate = LocalDate.now();
-                    System.out.print("Доступные должности: ");
+                    System.out.print("Available positions: ");
                     for (byte i = 0; i < Position.values().length; i++) {
                         System.out.print(Position.values()[i] + " ");
                     }
                     System.out.println();
                     Position position = ValidatorSE.checkPosition(scanner);
-                    System.out.print("Доступные статусы: ");
+                    System.out.print("Available statuses: ");
                     for (byte i = 0; i < Status.values().length; i++) {
                         System.out.print(Status.values()[i] + " ");
                     }
                     System.out.println();
                     Status status = ValidatorSE.checkStatus(scanner);
                     double weight = ValidatorSE.checkWeight(scanner);
-                    System.out.println("Адрес работника...");
+                    System.out.println("Worker's address...");
                     Integer xLocation = ValidatorSE.checkFirstCoordinateOfLocation(scanner);
                     long yLocation = ValidatorSE.checkSecondCoordinateOfLocation(scanner);
                     long zLocation = ValidatorSE.checkThirdCoordinateOfLocation(scanner);
@@ -53,12 +53,12 @@ public final class AddIfMin extends AbstractCommand{
                     Worker.resetGenerator(collection);
                     Worker worker = new Worker(name, coordinates, localDateTime, salary, localDate, position, status, person);
                     collection.add(worker);
-                    System.out.println("Новый работник добавлен в коллекцию");
+                    System.out.println("New worker added to the collection");
                 }
                 else
                     throw new NoSuchElementException();
             } catch (NoSuchElementException e) {
-                System.out.println(Color.RED + "сравнить работников не получится. коллекция пуста. нужно сначала добавить хотя бы одно работника.");
+                System.out.println(Color.RED + "cannot compare workers: the collection is empty. add at least one worker first.");
             }
         }
         else {
@@ -75,24 +75,24 @@ public final class AddIfMin extends AbstractCommand{
                     for (Worker workerOfSet : mapCollection.values()) {map.put(workerOfSet.getSalary(), workerOfSet);}
                     int lowerestSalary = Collections.min(map.keySet());
                     if (salary >= lowerestSalary){
-                        System.out.println(Color.RED + "элемент не будет добавлен, так как зарплата нового работника не меньше минимальной зарплаты работника в коллекции");
+                        System.out.println(Color.RED + "the element will not be added because the new worker's salary is not less than the minimum salary in the collection");
                         return;
                     }
                     LocalDate localDate = LocalDate.now();
-                    System.out.print("Доступные должности: ");
+                    System.out.print("Available positions: ");
                     for (byte i = 0; i < Position.values().length; i++) {
                         System.out.print(Position.values()[i] + " ");
                     }
                     System.out.println();
                     Position position = ValidatorSE.checkPosition(scanner);
-                    System.out.print("Доступные статусы: ");
+                    System.out.print("Available statuses: ");
                     for (byte i = 0; i < Status.values().length; i++) {
                         System.out.print(Status.values()[i] + " ");
                     }
                     System.out.println();
                     Status status = ValidatorSE.checkStatus(scanner);
                     double weight = ValidatorSE.checkWeight(scanner);
-                    System.out.println("Адрес работника...");
+                    System.out.println("Worker's address...");
                     Integer xLocation = ValidatorSE.checkFirstCoordinateOfLocation(scanner);
                     long yLocation = ValidatorSE.checkSecondCoordinateOfLocation(scanner);
                     long zLocation = ValidatorSE.checkThirdCoordinateOfLocation(scanner);
@@ -102,12 +102,12 @@ public final class AddIfMin extends AbstractCommand{
                     Worker.resetGenerator(mapCollection);
                     Worker worker = new Worker(name, coordinates, localDateTime, salary, localDate, position, status, person);
                     mapCollection.put(worker.getId(), worker);
-                    System.out.println("Новый работник добавлен в коллекцию");
+                    System.out.println("New worker added to the collection");
                 }
                 else
                     throw new NoSuchElementException();
             } catch (NoSuchElementException e) {
-                System.out.println(Color.RED + "сравнить работников не получится. коллекция пуста. нужно сначала добавить хотя бы одно работника.");
+                System.out.println(Color.RED + "cannot compare workers: the collection is empty. add at least one worker first.");
             }
         }
     }

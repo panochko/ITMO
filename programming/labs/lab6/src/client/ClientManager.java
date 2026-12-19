@@ -25,11 +25,11 @@ public class ClientManager {
         commandMap.put("clear", new Clear("clear"));
         commandMap.put("execute_script", new ExecuteScript("execute_script"));
         Scanner scanner = new Scanner(System.in);
-        System.out.println(Color.RESET + "help : вывести справку по доступным командам");
+        System.out.println(Color.RESET + "help : show help for the available commands");
         System.out.print(Color.RESET + "=> ");
         String commandHelp = scanner.nextLine().trim();
         while (!Objects.equals(commandHelp, "help")) {
-            System.out.println("некорректный ввод, введите help");
+            System.out.println("invalid input, type help");
             System.out.print(Color.RESET + "=> ");
             commandHelp = scanner.nextLine().trim();
         }
@@ -142,13 +142,13 @@ public class ClientManager {
                             Container<ExecuteScript> container = Container.withStringList(executeScript, executeScript.getStringList());
                             Request.request(container);
                         }
-                        case "filter_contains_name", "filter_starts_with_name" -> System.out.println("команде " + command + " необходимо ввести подстроку");
-                        case "remove_by_id", "update", "remove_greater" -> System.out.println("команде " + command + " необходимо ввести число");
-                        case "" -> System.out.println("вы не ввели команду");
+                        case "filter_contains_name", "filter_starts_with_name" -> System.out.println("command " + command + " requires a substring");
+                        case "remove_by_id", "update", "remove_greater" -> System.out.println("command " + command + " requires a number");
+                        case "" -> System.out.println("you did not enter a command");
                         default -> throw new IOException();
                     }
             } catch (IOException e) {
-                System.out.println("неизвестная команда: '" + command + "'");
+                System.out.println("unknown command: '" + command + "'");
             }
         }
     }

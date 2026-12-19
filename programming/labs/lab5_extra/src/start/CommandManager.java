@@ -62,7 +62,7 @@ public class CommandManager {
                     default -> throw new IOException();
                 }
             } catch (IOException e) {
-                System.out.println(Color.RED + "такой команды нет");
+                System.out.println(Color.RED + "no such command");
             }
         }
     }

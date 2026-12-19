@@ -7,12 +7,12 @@
 <g transform="translate(130,130)">
 <rect x="0" y="34" width="110" height="56" fill="#fff" stroke="#111" stroke-width="2"/>
 <text x="55.0" y="58.0" text-anchor="middle" font-size="15" font-weight="600">PC</text>
-<text x="55.0" y="76.0" text-anchor="middle" font-size="11.5" fill="#444">счётчик команд</text>
+<text x="55.0" y="76.0" text-anchor="middle" font-size="11.5" fill="#444">program counter</text>
 <polygon points="30,190 80,190 110,246 0,246" fill="#fff" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
 <text x="55" y="226" text-anchor="middle" font-size="14" font-weight="600">MUX_PC</text>
 <circle cx="240" cy="218" r="32" fill="#fff" stroke="#111" stroke-width="2"/>
 <text x="240" y="223" text-anchor="middle" font-size="14" font-weight="600">+n</text>
-<text x="240" y="266" text-anchor="middle" font-size="11.5" fill="#444" >n = длина команды</text>
+<text x="240" y="266" text-anchor="middle" font-size="11.5" fill="#444" >n = instruction length</text>
 <circle cx="330" cy="218" r="32" fill="#fff" stroke="#111" stroke-width="2"/>
 <text x="330" y="223" text-anchor="middle" font-size="14" font-weight="600">+</text>
 <text x="324" y="284" text-anchor="end" font-size="11.5" fill="#444" >PC + offset</text>
@@ -22,31 +22,31 @@
 <text x="690.0" y="106.0" text-anchor="middle" font-size="15" font-weight="600">AR</text>
 <text x="690.0" y="124.0" text-anchor="middle" font-size="11.5" fill="#444">address reg</text>
 <rect x="880" y="40" width="300" height="230" fill="#fff" stroke="#111" stroke-width="2.5"/>
-<text x="1030" y="64" text-anchor="middle" font-size="15" fill="#111" font-weight="700">Память (фон Нейман)</text>
+<text x="1030" y="64" text-anchor="middle" font-size="15" fill="#111" font-weight="700">Memory (von Neumann)</text>
 <rect x="900" y="122" width="260" height="44" fill="#fff" stroke="#111" stroke-width="2"/>
 <text x="1030.0" y="140.0" text-anchor="middle" font-size="14" font-weight="600">RAM</text>
-<text x="1030.0" y="158.0" text-anchor="middle" font-size="11.5" fill="#444">команды и данные</text>
+<text x="1030.0" y="158.0" text-anchor="middle" font-size="11.5" fill="#444">instructions and data</text>
 <rect x="900" y="174" width="260" height="34" fill="#fff" stroke="#111" stroke-width="2"/>
-<text x="1030.0" y="196.0" text-anchor="middle" font-size="12.5" font-weight="600">порт ввода (memory-mapped)</text>
+<text x="1030.0" y="196.0" text-anchor="middle" font-size="12.5" font-weight="600">input port (memory-mapped)</text>
 <rect x="900" y="216" width="260" height="34" fill="#fff" stroke="#111" stroke-width="2"/>
-<text x="1030.0" y="238.0" text-anchor="middle" font-size="12.5" font-weight="600">порт вывода (memory-mapped)</text>
+<text x="1030.0" y="238.0" text-anchor="middle" font-size="12.5" font-weight="600">output port (memory-mapped)</text>
 <rect x="300" y="380" width="170" height="64" fill="#fff" stroke="#111" stroke-width="2"/>
 <text x="385" y="404" text-anchor="middle" font-size="15" fill="#111" font-weight="600">IR</text>
-<text x="385" y="421" text-anchor="middle" font-size="11" fill="#444" >регистр конвейера IF/EX</text>
-<text x="385" y="436" text-anchor="middle" font-size="11" fill="#444" >opcode 1 Б | operand 2/4 Б</text>
+<text x="385" y="421" text-anchor="middle" font-size="11" fill="#444" >IF/EX pipeline register</text>
+<text x="385" y="436" text-anchor="middle" font-size="11" fill="#444" >opcode 1 B | operand 2/4 B</text>
 <polygon points="470,520 590,520 570,570 490,570" fill="#fff" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
 <text x="530" y="551" text-anchor="middle" font-size="14" font-weight="600">MUX_B</text>
 <polygon points="700,470 700,620 850,545" fill="#fff" stroke="#111" stroke-width="2" stroke-linejoin="round"/>
 <text x="750" y="550" text-anchor="middle" font-size="17" font-weight="600">ALU</text>
 <rect x="960" y="515" width="120" height="60" fill="#fff" stroke="#111" stroke-width="2"/>
 <text x="1020.0" y="541.0" text-anchor="middle" font-size="16" font-weight="600">ACC</text>
-<text x="1020.0" y="559.0" text-anchor="middle" font-size="11.5" fill="#444">аккумулятор 32 бит</text>
+<text x="1020.0" y="559.0" text-anchor="middle" font-size="11.5" fill="#444">32-bit accumulator</text>
 <circle cx="720" cy="660" r="32" fill="#fff" stroke="#111" stroke-width="2"/>
 <text x="720" y="657" text-anchor="middle" font-size="13" font-weight="600">Flags</text>
 <text x="720" y="674" text-anchor="middle" font-size="11.5" fill="#444">V  C</text>
 <rect x="0" y="740" width="1100" height="120" fill="#fff" stroke="#111" stroke-width="2"/>
 <text x="550.0" y="796.0" text-anchor="middle" font-size="17" font-weight="600">Control Unit</text>
-<text x="550.0" y="814.0" text-anchor="middle" font-size="11.5" fill="#444">декодер команд; условия переходов: acc=0, acc&lt;0, V, C; hazard unit: STALL (EX занимает память), FLUSH (переход)</text>
+<text x="550.0" y="814.0" text-anchor="middle" font-size="11.5" fill="#444">instruction decoder; branch conditions: acc=0, acc&lt;0, V, C; hazard unit: STALL (EX occupies memory), FLUSH (branch)</text>
 <path d="M 110 62 L 470 62" fill="none" stroke="#111" stroke-width="2" marker-end="url(#aK)"/>
 <circle cx="240" cy="62" r="3.6" fill="#111"/>
 <path d="M 240 62 L 240 186" fill="none" stroke="#111" stroke-width="2" marker-end="url(#aK)"/>
@@ -64,13 +64,13 @@
 <circle cx="330" cy="300" r="3.6" fill="#111"/>
 <path d="M 330 300 L 330 250" fill="none" stroke="#111" stroke-width="2" marker-end="url(#aK)"/>
 <text x="446" y="350" text-anchor="start" font-size="12" fill="#222" >operand</text>
-<text x="185" y="318" text-anchor="middle" font-size="12" fill="#222" >operand (абсолютный адрес перехода)</text>
+<text x="185" y="318" text-anchor="middle" font-size="12" fill="#222" >operand (absolute jump address)</text>
 <path d="M 600 110 L 640 110" fill="none" stroke="#111" stroke-width="2" marker-end="url(#aK)"/>
 <path d="M 740 110 L 880 110" fill="none" stroke="#111" stroke-width="2" marker-end="url(#aK)"/>
 <text x="810" y="102" text-anchor="middle" font-size="12" fill="#222" >addr</text>
 <path d="M 1180 110 L 1240 110 L 1240 412 L 526 412 A 6 6 0 0 0 514 412 L 470 412" fill="none" stroke="#111" stroke-width="2" marker-end="url(#aK)"/>
 <text x="1250" y="250" text-anchor="start" font-size="12" fill="#222" >rdata</text>
-<text x="900" y="404" text-anchor="middle" font-size="12" fill="#222" >rdata (команда / данные)</text>
+<text x="900" y="404" text-anchor="middle" font-size="12" fill="#222" >rdata (instruction / data)</text>
 <circle cx="570" cy="412" r="3.6" fill="#111"/>
 <path d="M 570 412 L 570 144.6" fill="none" stroke="#111" stroke-width="2" marker-end="url(#aK)"/>
 <path d="M 570 412 L 570 520" fill="none" stroke="#111" stroke-width="2" marker-end="url(#aK)"/>
@@ -81,16 +81,16 @@
 <path d="M 1100 270 L 1100 330" fill="none" stroke="#111" stroke-width="2" marker-end="url(#aK)"/>
 <text x="1100" y="348" text-anchor="middle" font-size="12" fill="#222" >output</text>
 <path d="M 400 444 L 400 490 L 500 490 L 500 520" fill="none" stroke="#111" stroke-width="2" marker-end="url(#aK)"/>
-<text x="404" y="482" text-anchor="start" font-size="12" fill="#222" >operand (число)</text>
+<text x="404" y="482" text-anchor="start" font-size="12" fill="#222" >operand (number)</text>
 <path d="M 330 444 L 330 740" fill="none" stroke="#111" stroke-width="2" marker-end="url(#aK)"/>
 <text x="336" y="600" text-anchor="start" font-size="12" fill="#222" >opcode</text>
 <path d="M 530 570 L 530 595 L 700 595" fill="none" stroke="#111" stroke-width="2" marker-end="url(#aK)"/>
 <path d="M 1000 515 L 1000 450 L 576 450 A 6 6 0 0 0 564 450 L 520 450 L 520 162.3" fill="none" stroke="#111" stroke-width="2" marker-end="url(#aK)"/>
 <circle cx="680" cy="450" r="3.6" fill="#111"/>
 <path d="M 680 450 L 680 495 L 700 495" fill="none" stroke="#111" stroke-width="2" marker-end="url(#aK)"/>
-<text x="850" y="442" text-anchor="middle" font-size="12" fill="#222" >ACC (операнд A; адрес для load_acc)</text>
+<text x="850" y="442" text-anchor="middle" font-size="12" fill="#222" >ACC (operand A; address for load_acc)</text>
 <path d="M 850 545 L 960 545" fill="none" stroke="#111" stroke-width="2" marker-end="url(#aK)"/>
-<text x="905" y="537" text-anchor="middle" font-size="12" fill="#222" >результат</text>
+<text x="905" y="537" text-anchor="middle" font-size="12" fill="#222" >result</text>
 <path d="M 720 610 L 720 628" fill="none" stroke="#111" stroke-width="2" marker-end="url(#aK)"/>
 <path d="M 720 692 L 720 740" fill="none" stroke="#111" stroke-width="2" marker-end="url(#aK)"/>
 <text x="712" y="722" text-anchor="end" font-size="12" fill="#222" >V, C</text>
@@ -120,15 +120,15 @@
 <text transform="translate(779,735) rotate(-90)" font-size="11.5" fill="#d10000" font-weight="600">CLV / CLC</text>
 <path d="M 980 740 L 980 575" fill="none" stroke="#d10000" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#aR)"/>
 <text x="986" y="650" text-anchor="start" font-size="11.5" fill="#d10000" font-weight="600">ACC_WR</text>
-<text x="170" y="130" text-anchor="middle" font-size="12" fill="#666" font-style="italic">стадия IF</text>
-<text x="600" y="700" text-anchor="middle" font-size="12" fill="#666" font-style="italic">стадия EX</text>
+<text x="170" y="130" text-anchor="middle" font-size="12" fill="#666" font-style="italic">stage IF</text>
+<text x="600" y="700" text-anchor="middle" font-size="12" fill="#666" font-style="italic">stage EX</text>
 <rect x="1150" y="600" width="230" height="110" fill="#fff" stroke="#777" stroke-width="1"/>
-<text x="1162" y="622" text-anchor="start" font-size="13" fill="#111" font-weight="700">Обозначения</text>
+<text x="1162" y="622" text-anchor="start" font-size="13" fill="#111" font-weight="700">Legend</text>
 <path d="M 1162 646 L 1212 646" fill="none" stroke="#111" stroke-width="2" marker-end="url(#aK)"/>
-<text x="1222" y="650" text-anchor="start" font-size="12" fill="#222" >данные / адреса</text>
+<text x="1222" y="650" text-anchor="start" font-size="12" fill="#222" >data / addresses</text>
 <path d="M 1162 672 L 1212 672" fill="none" stroke="#d10000" stroke-width="1.8" stroke-dasharray="7 5" marker-end="url(#aR)"/>
-<text x="1222" y="676" text-anchor="start" font-size="12" fill="#222" >управляющие сигналы</text>
-<text x="1162" y="698" text-anchor="start" font-size="11.5" fill="#555" >стрелка = направление передачи</text>
-<text x="0" y="-90" text-anchor="start" font-size="17" fill="#111" font-weight="700">acc32-neumann-pipeline-2: микроархитектура (DataPath + Control Unit)</text>
+<text x="1222" y="676" text-anchor="start" font-size="12" fill="#222" >control signals</text>
+<text x="1162" y="698" text-anchor="start" font-size="11.5" fill="#555" >arrow = direction of transfer</text>
+<text x="0" y="-90" text-anchor="start" font-size="17" fill="#111" font-weight="700">acc32-neumann-pipeline-2: microarchitecture (DataPath + Control Unit)</text>
 </g>
 </svg>

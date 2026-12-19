@@ -35,14 +35,14 @@ public final class Update extends AbstractCommand{
                 worker.setSalary(salary);
                 LocalDate localDate = LocalDate.now();
                 worker.setStartDate(localDate);
-                System.out.print("Доступные должности: ");
+                System.out.print("Available positions: ");
                 for (byte i = 0; i < Position.values().length; i++) {
                     System.out.print(Position.values()[i] + " ");
                 }
                 System.out.println();
                 Position position = ValidatorSE.checkPosition(scanner);
                 worker.setPosition(position);
-                System.out.print("Доступные статусы: ");
+                System.out.print("Available statuses: ");
                 for (byte i = 0; i < Status.values().length; i++) {
                     System.out.print(Status.values()[i] + " ");
                 }
@@ -50,7 +50,7 @@ public final class Update extends AbstractCommand{
                 Status status = ValidatorSE.checkStatus(scanner);
                 worker.setStatus(status);
                 double weight = ValidatorSE.checkWeight(scanner);
-                System.out.println("Адрес работника...");
+                System.out.println("Worker's address...");
                 Integer xLocation = ValidatorSE.checkFirstCoordinateOfLocation(scanner);
                 long yLocation = ValidatorSE.checkSecondCoordinateOfLocation(scanner);
                 long zLocation = ValidatorSE.checkThirdCoordinateOfLocation(scanner);
@@ -80,14 +80,14 @@ public final class Update extends AbstractCommand{
                 worker.setSalary(salary);
                 LocalDate localDate = LocalDate.now();
                 worker.setStartDate(localDate);
-                System.out.print("Доступные должности: ");
+                System.out.print("Available positions: ");
                 for (byte i = 0; i < Position.values().length; i++) {
                     System.out.print(Position.values()[i] + " ");
                 }
                 System.out.println();
                 Position position = ValidatorSE.checkPosition(scanner);
                 worker.setPosition(position);
-                System.out.print("Доступные статусы: ");
+                System.out.print("Available statuses: ");
                 for (byte i = 0; i < Status.values().length; i++) {
                     System.out.print(Status.values()[i] + " ");
                 }
@@ -95,7 +95,7 @@ public final class Update extends AbstractCommand{
                 Status status = ValidatorSE.checkStatus(scanner);
                 worker.setStatus(status);
                 double weight = ValidatorSE.checkWeight(scanner);
-                System.out.println("Адрес работника...");
+                System.out.println("Worker's address...");
                 Integer xLocation = ValidatorSE.checkFirstCoordinateOfLocation(scanner);
                 long yLocation = ValidatorSE.checkSecondCoordinateOfLocation(scanner);
                 long zLocation = ValidatorSE.checkThirdCoordinateOfLocation(scanner);

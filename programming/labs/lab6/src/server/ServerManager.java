@@ -57,7 +57,7 @@ public class ServerManager {
                 datagramSocket.receive(datagramPacket);
                 InetAddress clientAddress = datagramPacket.getAddress();
                 int clientPort = datagramPacket.getPort();
-                //System.out.println("Получен пакет от " + clientAddress + ":" + clientPort);
+                //System.out.println("Received a packet from " + clientAddress + ":" + clientPort);
                 logger.info("Received a package from {}:{}", clientAddress, clientPort);
                 DatagramPacket datagramPacketForSending;
                 byte[] receivedBytes = new byte[datagramPacket.getLength()];
@@ -66,7 +66,7 @@ public class ServerManager {
                      ObjectInputStream objectInputStream = new ObjectInputStream(byteArrayInputStream)) {
                     Object obj = objectInputStream.readObject();
                     if (!(obj instanceof Container<? extends AbstractCommand> container)) {
-                        String errorMsg = Color.RED + "Получен объект типа " + obj.getClass() + ", ожидался Container";
+                        String errorMsg = Color.RED + "Received an object of type " + obj.getClass() + ", expected Container";
                         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
                         ObjectOutputStream oos = new ObjectOutputStream(byteArrayOutputStream);
                         oos.writeObject(errorMsg);
@@ -76,7 +76,7 @@ public class ServerManager {
                         continue;
                     }
                     String commandName = container.getCommand().getCommandName();
-                    //System.out.println("Получена команда: " + commandName);
+                    //System.out.println("Received command: " + commandName);
                     logger.info("Received command: {}", commandName);
                     logger.info("Command {} response has been sent to client {}", commandName, datagramPacket.getAddress());
                     if (commandName.matches("filter_contains_name [A-Za-zА-Яа-я ,-.]+")) {
@@ -91,7 +91,7 @@ public class ServerManager {
                             datagramPacketForSending = new DatagramPacket(containerBytes, containerBytes.length, clientAddress, clientPort);
                             datagramSocket.send(datagramPacketForSending);
                         }
-                        //System.out.println("Ответ " + commandName + " отправлен клиенту " + clientAddress + ":" + clientPort);s());
+                        //System.out.println("Response " + commandName + " sent to client " + clientAddress + ":" + clientPort);s());
                     }
                     if (commandName.matches("filter_starts_with_name [A-Za-zА-Яа-я ,-.]+")) {
                         FilterStartsWithName filterStartsWithName = (FilterStartsWithName) container.getCommand();
@@ -105,7 +105,7 @@ public class ServerManager {
                             datagramPacketForSending = new DatagramPacket(containerBytes, containerBytes.length, clientAddress, clientPort);
                             datagramSocket.send(datagramPacketForSending);
                         }
-                        //System.out.println("Ответ " + commandName + " отправлен клиенту " + clientAddress + ":" + clientPort);
+                        //System.out.println("Response " + commandName + " sent to client " + clientAddress + ":" + clientPort);
                     }
                     if (commandName.matches("remove_by_id [0-9]+")) {
                         RemoveByID removeByID = (RemoveByID) container.getCommand();
@@ -113,16 +113,16 @@ public class ServerManager {
                         Integer number = integerList.getFirst();
                         StringBuilder response = new StringBuilder();
                         if (removeByID.executeWithIntAndReturn(number, AbstractCommand.collection, AbstractCommand.mapCollection) != null)
-                            response.append(Color.BLUE + "работник с id ").append(number).append(Color.BLUE + " удалён");
+                            response.append(Color.BLUE + "worker with id ").append(number).append(Color.BLUE + " removed");
                         else
-                            response.append(Color.BLUE + "работника с id ").append(number).append(Color.BLUE + " не существует");
+                            response.append(Color.BLUE + "worker with id ").append(number).append(Color.BLUE + " does not exist");
                         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
                         ObjectOutputStream objectOutputStream = new ObjectOutputStream(byteArrayOutputStream);
                         objectOutputStream.writeObject(response);
                         byte[] containerBytes = byteArrayOutputStream.toByteArray();
                         datagramPacketForSending = new DatagramPacket(containerBytes, containerBytes.length, clientAddress, clientPort);
                         datagramSocket.send(datagramPacketForSending);
-                        //System.out.println("Ответ " + commandName + " отправлен клиенту " + clientAddress + ":" + clientPort);
+                        //System.out.println("Response " + commandName + " sent to client " + clientAddress + ":" + clientPort);
                     }
                     if (commandName.matches("update [0-9]+")) {
                         Update update = (Update) container.getCommand();
@@ -130,16 +130,16 @@ public class ServerManager {
                         Integer number = integerList.getFirst();
                         StringBuilder response = new StringBuilder();
                         if (update.executeWithIntAndReturn(number, AbstractCommand.collection, AbstractCommand.mapCollection) != null)
-                            response.append(Color.BLUE + "поля работника с id ").append(number).append(Color.BLUE + " обновлены");
+                            response.append(Color.BLUE + "fields of worker with id ").append(number).append(Color.BLUE + " updated");
                         else
-                            response.append(Color.BLUE + "работника с id ").append(number).append(Color.BLUE + " не существует");
+                            response.append(Color.BLUE + "worker with id ").append(number).append(Color.BLUE + " does not exist");
                         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
                         ObjectOutputStream objectOutputStream = new ObjectOutputStream(byteArrayOutputStream);
                         objectOutputStream.writeObject(response);
                         byte[] containerBytes = byteArrayOutputStream.toByteArray();
                         datagramPacketForSending = new DatagramPacket(containerBytes, containerBytes.length, clientAddress, clientPort);
                         datagramSocket.send(datagramPacketForSending);
-                        //System.out.println("Ответ " + commandName + " отправлен клиенту " + clientAddress + ":" + clientPort);
+                        //System.out.println("Response " + commandName + " sent to client " + clientAddress + ":" + clientPort);
                     }
                     if (commandName.matches("remove_greater [0-9]+")) {
                         RemoveGreater removeGreater = (RemoveGreater) container.getCommand();
@@ -151,7 +151,7 @@ public class ServerManager {
                         byte[] containerBytes = byteArrayOutputStream.toByteArray();
                         datagramPacketForSending = new DatagramPacket(containerBytes, containerBytes.length, clientAddress, clientPort);
                         datagramSocket.send(datagramPacketForSending);
-                        //System.out.println("Ответ " + commandName + " отправлен клиенту " + clientAddress + ":" + clientPort);
+                        //System.out.println("Response " + commandName + " sent to client " + clientAddress + ":" + clientPort);
                     }
                     if (commandName.matches("execute_script( [A-Za-zА-Яа-я0-9_.]*)?")) {
                         ExecuteScript executeScript = (ExecuteScript) container.getCommand();
@@ -164,13 +164,13 @@ public class ServerManager {
                                         Worker.resetGenerator(AbstractCommand.collection);
                                         worker.setId();
                                         AbstractCommand.collection.add(worker);
-                                        listToClient.add(Color.BLUE + "работник с id " + worker.getId() + " добавлен в коллекцию");
+                                        listToClient.add(Color.BLUE + "worker with id " + worker.getId() + " added to the collection");
                                     }
                                     if (worker != null && AbstractCommand.collection == null) {
                                         Worker.resetGenerator(AbstractCommand.mapCollection);
                                         worker.setId();
                                         AbstractCommand.mapCollection.put(worker.getId(), worker);
-                                        listToClient.add(Color.BLUE + "работник с id " + worker.getId() + " добавлен в коллекцию");
+                                        listToClient.add(Color.BLUE + "worker with id " + worker.getId() + " added to the collection");
                                     }
                                 }
                                 if (command.matches("filter_contains_name [A-Za-zА-Яа-я ,-.]+")) {
@@ -191,18 +191,18 @@ public class ServerManager {
                                     RemoveByID removeByID = (RemoveByID) commandMap.get(parts[0]);
                                     Integer number = Integer.parseInt(parts[1]);
                                     if (removeByID.executeWithIntAndReturn(number, AbstractCommand.collection, AbstractCommand.mapCollection) != null)
-                                        listToClient.add(Color.BLUE + "работник с id " + number + " удалён");
+                                        listToClient.add(Color.BLUE + "worker with id " + number + " removed");
                                     else
-                                        listToClient.add(Color.BLUE + "работника с id " + number + " не существует");
+                                        listToClient.add(Color.BLUE + "worker with id " + number + " does not exist");
                                 }
                                 if (command.matches("update [0-9]+")) {
                                     String[] parts = command.split(" ", 2);
                                     Update update = (Update) commandMap.get(parts[0]);
                                     Integer number = Integer.parseInt(parts[1]);
                                     if (update.executeWithIntAndReturn(number, AbstractCommand.collection, AbstractCommand.mapCollection) != null)
-                                        listToClient.add(Color.BLUE + "поля работника с id " + number + " обновлены");
+                                        listToClient.add(Color.BLUE + "fields of worker with id " + number + " updated");
                                     else
-                                        listToClient.add(Color.BLUE + "работника с id " + number + " не существует");
+                                        listToClient.add(Color.BLUE + "worker with id " + number + " does not exist");
                                 }
                                 if (command.matches("remove_greater [0-9]+")) {
                                     String[] parts = command.split(" ", 2);
@@ -217,16 +217,16 @@ public class ServerManager {
                                             Worker.resetGenerator(AbstractCommand.collection);
                                             worker.setId();
                                             AbstractCommand.collection.add(worker);
-                                            listToClient.add(Color.BLUE + "работник с id " + worker.getId() + " добавлен в коллекцию");
+                                            listToClient.add(Color.BLUE + "worker with id " + worker.getId() + " added to the collection");
                                         }
                                         if (worker != null && AbstractCommand.collection == null) {
                                             Worker.resetGenerator(AbstractCommand.mapCollection);
                                             worker.setId();
                                             AbstractCommand.mapCollection.put(worker.getId(), worker);
-                                            listToClient.add(Color.BLUE + "работник с id " + worker.getId() + " добавлен в коллекцию");
+                                            listToClient.add(Color.BLUE + "worker with id " + worker.getId() + " added to the collection");
                                         }
                                     } catch (NoSuchElementException e) {
-                                        listToClient.add(Color.GREY + "команда " + command + " не выполнена, т.к. коллекция пуста");
+                                        listToClient.add(Color.GREY + "command " + command + " was not executed because the collection is empty");
                                     }
                                 }
                                 if (command.matches("add_if_min [0-9A-Za-z-,]+")) {
@@ -236,16 +236,16 @@ public class ServerManager {
                                             Worker.resetGenerator(AbstractCommand.collection);
                                             worker.setId();
                                             AbstractCommand.collection.add(worker);
-                                            listToClient.add(Color.BLUE + "работник с id " + worker.getId() + " добавлен в коллекцию");
+                                            listToClient.add(Color.BLUE + "worker with id " + worker.getId() + " added to the collection");
                                         }
                                         if (worker != null && AbstractCommand.collection == null) {
                                             Worker.resetGenerator(AbstractCommand.mapCollection);
                                             worker.setId();
                                             AbstractCommand.mapCollection.put(worker.getId(), worker);
-                                            listToClient.add(Color.BLUE + "работник с id " + worker.getId() + " добавлен в коллекцию");
+                                            listToClient.add(Color.BLUE + "worker with id " + worker.getId() + " added to the collection");
                                         }
                                     } catch (NoSuchElementException e) {
-                                        listToClient.add(Color.GREY + "команда " + command + " не выполнена, т.к. коллекция пуста");
+                                        listToClient.add(Color.GREY + "command " + command + " was not executed because the collection is empty");
                                     }
                                 }
                                 else switch (command) {
@@ -265,7 +265,7 @@ public class ServerManager {
                                             MinByCoordinates minByCoordinates = (MinByCoordinates) commandMap.get(command);
                                             listToClient.add(minByCoordinates.executeWithCollection(AbstractCommand.collection, AbstractCommand.mapCollection).toString());
                                         } catch (NoSuchElementException e) {
-                                            listToClient.add(Color.GREY + "команда " + command + " не выполнена, т.к. коллекция пуста");
+                                            listToClient.add(Color.GREY + "command " + command + " was not executed because the collection is empty");
 
                                         }
                                     }
@@ -278,7 +278,7 @@ public class ServerManager {
                                         listToClient.add(show.executeWithCollection(AbstractCommand.collection, AbstractCommand.mapCollection).toString());
                                     }
                                 }
-                                //System.out.println("Ответ " + commandName + " отправлен клиенту " + clientAddress + ":" + clientPort);
+                                //System.out.println("Response " + commandName + " sent to client " + clientAddress + ":" + clientPort);
                         }
                         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
                         ObjectOutputStream objectOutputStream = new ObjectOutputStream(byteArrayOutputStream);
@@ -294,7 +294,7 @@ public class ServerManager {
                                 Worker worker = container.getWorker();
                                 worker.setId();
                                 AbstractCommand.collection.add(worker);
-                                String response = Color.BLUE + "работник с id " + worker.getId() + " добавлен в коллекцию";
+                                String response = Color.BLUE + "worker with id " + worker.getId() + " added to the collection";
                                 ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
                                 ObjectOutputStream objectOutputStream = new ObjectOutputStream(byteArrayOutputStream);
                                 objectOutputStream.writeObject(response);
@@ -305,7 +305,7 @@ public class ServerManager {
                                 Worker worker = container.getWorker();
                                 worker.setId();
                                 AbstractCommand.mapCollection.put(worker.getId(), worker);
-                                String response = Color.BLUE + "работник с id " + worker.getId() + " добавлен в коллекцию";
+                                String response = Color.BLUE + "worker with id " + worker.getId() + " added to the collection";
                                 ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
                                 ObjectOutputStream objectOutputStream = new ObjectOutputStream(byteArrayOutputStream);
                                 objectOutputStream.writeObject(response);
@@ -313,7 +313,7 @@ public class ServerManager {
                                 datagramPacketForSending = new DatagramPacket(containerBytes, containerBytes.length, clientAddress, clientPort);
                             }
                             datagramSocket.send(datagramPacketForSending);
-                            //System.out.println("Ответ " + commandName + " отправлен клиенту " + clientAddress + ":" + clientPort);
+                            //System.out.println("Response " + commandName + " sent to client " + clientAddress + ":" + clientPort);
                         }
                         case "add_if_max", "add_if_min" -> {
                             if (AbstractCommand.collection != null && container.getWorker() != null) {
@@ -321,27 +321,27 @@ public class ServerManager {
                                 Worker worker = container.getWorker();
                                 worker.setId();
                                 AbstractCommand.collection.add(worker);
-                                String response = Color.BLUE + "работник с id " + worker.getId() + " добавлен в коллекцию";
+                                String response = Color.BLUE + "worker with id " + worker.getId() + " added to the collection";
                                 ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
                                 ObjectOutputStream objectOutputStream = new ObjectOutputStream(byteArrayOutputStream);
                                 objectOutputStream.writeObject(response);
                                 byte[] containerBytes = byteArrayOutputStream.toByteArray();
                                 datagramPacketForSending = new DatagramPacket(containerBytes, containerBytes.length, clientAddress, clientPort);
                                 datagramSocket.send(datagramPacketForSending);
-                                //System.out.println("Ответ " + commandName + " отправлен клиенту " + clientAddress + ":" + clientPort);
+                                //System.out.println("Response " + commandName + " sent to client " + clientAddress + ":" + clientPort);
                             } else if (AbstractCommand.mapCollection != null && container.getWorker() != null) {
                                 Worker.resetGenerator(AbstractCommand.mapCollection);
                                 Worker worker = container.getWorker();
                                 worker.setId();
                                 AbstractCommand.mapCollection.put(worker.getId(), worker);
-                                String response = Color.BLUE + "работник с id " + worker.getId() + " добавлен в коллекцию";
+                                String response = Color.BLUE + "worker with id " + worker.getId() + " added to the collection";
                                 ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
                                 ObjectOutputStream objectOutputStream = new ObjectOutputStream(byteArrayOutputStream);
                                 objectOutputStream.writeObject(response);
                                 byte[] containerBytes = byteArrayOutputStream.toByteArray();
                                 datagramPacketForSending = new DatagramPacket(containerBytes, containerBytes.length, clientAddress, clientPort);
                                 datagramSocket.send(datagramPacketForSending);
-                                //System.out.println("Ответ " + commandName + " отправлен клиенту " + clientAddress + ":" + clientPort);
+                                //System.out.println("Response " + commandName + " sent to client " + clientAddress + ":" + clientPort);
                             } else {
                                 String response = Color.BLUE + "unfortunately, worker isn't added into collection";
                                 ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
@@ -350,7 +350,7 @@ public class ServerManager {
                                 byte[] containerBytes = byteArrayOutputStream.toByteArray();
                                 datagramPacketForSending = new DatagramPacket(containerBytes, containerBytes.length, clientAddress, clientPort);
                                 datagramSocket.send(datagramPacketForSending);
-                                //System.out.println("Ответ " + commandName + " отправлен клиенту " + clientAddress + ":" + clientPort);
+                                //System.out.println("Response " + commandName + " sent to client " + clientAddress + ":" + clientPort);
                             }
                         }
                         case "clear" -> {
@@ -363,7 +363,7 @@ public class ServerManager {
                             byte[] containerBytes = byteArrayOutputStream.toByteArray();
                             datagramPacketForSending = new DatagramPacket(containerBytes, containerBytes.length, clientAddress, clientPort);
                             datagramSocket.send(datagramPacketForSending);
-                            //System.out.println("Ответ " + commandName + " отправлен клиенту " + clientAddress + ":" + clientPort);
+                            //System.out.println("Response " + commandName + " sent to client " + clientAddress + ":" + clientPort);
                         }
                         case "help" -> {
                             Help help = (Help) container.getCommand();
@@ -374,7 +374,7 @@ public class ServerManager {
                             byte[] containerBytes = byteArrayOutputStream.toByteArray();
                             datagramPacketForSending = new DatagramPacket(containerBytes, containerBytes.length, clientAddress, clientPort);
                             datagramSocket.send(datagramPacketForSending);
-                            //System.out.println("Ответ " + commandName + " отправлен клиенту " + clientAddress + ":" + clientPort);
+                            //System.out.println("Response " + commandName + " sent to client " + clientAddress + ":" + clientPort);
                         }
                         case "min_by_coordinates" -> {
                             try {
@@ -385,16 +385,16 @@ public class ServerManager {
                                 byte[] containerBytes = byteArrayOutputStream.toByteArray();
                                 datagramPacketForSending = new DatagramPacket(containerBytes, containerBytes.length, clientAddress, clientPort);
                                 datagramSocket.send(datagramPacketForSending);
-                                //System.out.println("Ответ " + commandName + " отправлен клиенту " + clientAddress + ":" + clientPort);
+                                //System.out.println("Response " + commandName + " sent to client " + clientAddress + ":" + clientPort);
                             } catch (NoSuchElementException e) {
-                                String response = Color.GREY + "в коллекции нет элементов";
+                                String response = Color.GREY + "the collection has no elements";
                                 ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
                                 ObjectOutputStream objectOutputStream = new ObjectOutputStream(byteArrayOutputStream);
                                 objectOutputStream.writeObject(response);
                                 byte[] containerBytes = byteArrayOutputStream.toByteArray();
                                 datagramPacketForSending = new DatagramPacket(containerBytes, containerBytes.length, clientAddress, clientPort);
                                 datagramSocket.send(datagramPacketForSending);
-                                //System.out.println("Ответ " + commandName + " отправлен клиенту " + clientAddress + ":" + clientPort);
+                                //System.out.println("Response " + commandName + " sent to client " + clientAddress + ":" + clientPort);
                             }
                         }
                         case "info" -> {
@@ -405,7 +405,7 @@ public class ServerManager {
                             byte[] containerBytes = byteArrayOutputStream.toByteArray();
                             datagramPacketForSending = new DatagramPacket(containerBytes, containerBytes.length, clientAddress, clientPort);
                             datagramSocket.send(datagramPacketForSending);
-                            //System.out.println("Ответ " + commandName + " отправлен клиенту " + clientAddress + ":" + clientPort);
+                            //System.out.println("Response " + commandName + " sent to client " + clientAddress + ":" + clientPort);
                         }
                         case "show" -> {
                             Show show = (Show) container.getCommand();
@@ -417,7 +417,7 @@ public class ServerManager {
                                 datagramPacketForSending = new DatagramPacket(containerBytes, containerBytes.length, clientAddress, clientPort);
                                 datagramSocket.send(datagramPacketForSending);
                             }
-                            //System.out.println("Ответ " + commandName + " отправлен клиенту " + clientAddress + ":" + clientPort);
+                            //System.out.println("Response " + commandName + " sent to client " + clientAddress + ":" + clientPort);
                         }
                         case "exit" -> System.exit(0);
                     }

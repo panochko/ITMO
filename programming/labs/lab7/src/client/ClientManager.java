@@ -28,18 +28,18 @@ public class ClientManager {
         commandMap.put("clear", new Clear("clear"));
         commandMap.put("execute_script", new ExecuteScript("execute_script"));
         Scanner scanner = new Scanner(System.in);
-        System.out.print("введите ISU пользователя: ");
+        System.out.print("enter the user's ISU: ");
         String username = scanner.nextLine().trim();
         if (!isAuthorized(username))
-            throw new RuntimeException("такой пользователь не авторизован");
-        System.out.print("введите пароль пользователя: ");
+            throw new RuntimeException("this user is not authorized");
+        System.out.print("enter the user's password: ");
         String password = scanner.nextLine().trim();
         String[] userArray = {username, password};
-        System.out.println(Color.RESET + "help : вывести справку по доступным командам");
+        System.out.println(Color.RESET + "help : show help for the available commands");
         System.out.print(Color.RESET + "=> ");
         String commandHelp = scanner.nextLine().trim().toLowerCase();
         while (!commandHelp.equals("help")) {
-            System.out.println("некорректный ввод, введите help");
+            System.out.println("invalid input, type help");
             System.out.print("=> ");
             commandHelp = scanner.nextLine().trim().toLowerCase();
         }
@@ -86,7 +86,7 @@ public class ClientManager {
                     update.setCommandName(command);
                     Worker updatedWorker = update.executeWithIntAndReturn(id, null, null);
                     if (updatedWorker == null) {
-                        System.out.println(Color.GREY + "обновление не выполнено (ошибка ввода)");
+                        System.out.println(Color.GREY + "update not performed (input error)");
                         break;
                     }
                     List<Integer> idList = List.of(id);
@@ -157,13 +157,13 @@ public class ClientManager {
                             Container<ExecuteScript> container = Container.withStringList(executeScript, executeScript.getStringList(), userArray);
                             Request.request(container);
                         }
-                        case "filter_contains_name", "filter_starts_with_name" -> System.out.println("команде " + command + " необходимо ввести подстроку");
-                        case "remove_by_id", "update", "remove_greater" -> System.out.println("команде " + command + " необходимо ввести число");
-                        case "" -> System.out.println("вы не ввели команду");
+                        case "filter_contains_name", "filter_starts_with_name" -> System.out.println("command " + command + " requires a substring");
+                        case "remove_by_id", "update", "remove_greater" -> System.out.println("command " + command + " requires a number");
+                        case "" -> System.out.println("you did not enter a command");
                         default -> throw new IOException();
                     }
             } catch (IOException e) {
-                System.out.println("неизвестная команда: '" + command + "'");
+                System.out.println("unknown command: '" + command + "'");
             }
         }
     }

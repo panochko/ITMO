@@ -18,11 +18,11 @@ public final class Clear extends AbstractCommand{
         stringList.clear();
         if (collection == null) {
             mapCollection.clear();
-            stringList.add("коллекция интерфейса Map пуста");
+            stringList.add("the collection (Map interface) is empty");
         }
         if (mapCollection == null) {
             collection.clear();
-            stringList.add("коллекция интерфейса Collection пуста");
+            stringList.add("the collection (Collection interface) is empty");
         }
         return stringList;
     }

@@ -20,22 +20,22 @@ public final class Update extends AbstractCommand {
     public Worker executeWithIntAndReturn(Integer number, Collection<Worker> collection, Map<Integer, Worker> mapCollection) {
         Scanner scanner = new Scanner(System.in);
         try {
-            System.out.print("введите имя работника: ");
+            System.out.print("enter the worker's name: ");
             String name = ValidatorSE.checkName(scanner);
             Integer x = ValidatorSE.checkFirstCoordinate(scanner);
             float y = ValidatorSE.checkSecondCoordinate(scanner);
             Coordinates coordinates = new Coordinates(x, y);
             int salary = ValidatorSE.checkSalary(scanner);
-            System.out.print("доступные должности: ");
+            System.out.print("available positions: ");
             for (Position p : Position.values()) System.out.print(p + " ");
             System.out.println();
             Position position = ValidatorSE.checkPosition(scanner);
-            System.out.print("доступные статусы: ");
+            System.out.print("available statuses: ");
             for (Status s : Status.values()) System.out.print(s + " ");
             System.out.println();
             Status status = ValidatorSE.checkStatus(scanner);
             double weight = ValidatorSE.checkWeight(scanner);
-            System.out.println("адрес работника...");
+            System.out.println("worker's address...");
             Integer xLoc = ValidatorSE.checkFirstCoordinateOfLocation(scanner);
             long yLoc = ValidatorSE.checkSecondCoordinateOfLocation(scanner);
             long zLoc = ValidatorSE.checkThirdCoordinateOfLocation(scanner);
